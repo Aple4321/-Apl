@@ -1878,7 +1878,7 @@ const P={
 "Urine routine (Simple)": ["#URINE ROUTINE EXAMINATION","##PHYSICAL EXAMINATION","Quantity|||20 ml","Colour|||Straw","Consistency|||Hazy.","Specific Gravity|||Q.N.S","##CHEMICAL EXAMINATION","Reaction|||Acidic","Sugar|||Nil","Albumin|||Faint Trace.","Phosphate|||Nil","Mucin|||","Urates|||","*Acetone Bodies|||X","*Bile Salt|||","*Bile Pigment|||","*Urobilinogen|||","##MICROSCOPIC EXAMINATION Cell","(a)Erythrocyt|||Nil","(b)Pus Cells|||1-2.H.p.f","(c)Epithetical cells|||a few","Caste:-|||","(a)Cellular|||Nil","(b)Hyaline|||Nil","(c)Granular|||Nil","(d)Other Varienties|||Nil","CHYLE TEST:-|||","*Other Requiriments|||","*(On request only)|||"],
 "Urine culture":["#URINE CULTURE & SENSITIVITY (URINE)","##TEST NAME : URINE CULTURE & SENSITIVITY","Specimen Type|||Urine","Culture|||POSITIVE","Organism Isolate|||E-COLI","Remark|||KINDLY CORRELATE WITH CLINICAL CONDITION.","Colony Count|||10^5 CFU/ML","##ANTIBIOGRAM","Amikacin|||Sensitive (+++)","Vancomycin|||Resistant","Ciprofloxacin|||Sensitive (+++)","Azithromycin|||Sensitive (+++)","Cephalexin|||Resistant","Ceftriaxone|||Sensitive (+)","Co-Trimaxazole|||Resistant","Cefuroxime|||Resistant","Ceftazidime|||Resistant","Levofloxacin|||Sensitive (+++)","Norfloxacin|||Sensitive (+)","Nalidixic acid|||Resistant","Ampicillin|||Sensitive (+++)","Linezolid|||Resistant","Piperacillin-tazobactam|||Sensitive (++)","Tetracycline|||Resistant","Moxifloxacin|||Sensitive (+)","Ofloxacin|||Sensitive (+++)"],
 "Immunology (Mantoux)":["#IMMUNOLOGY","MANTOUX TEST (Dose: 10 TU)|-|NEGATIVE"],
-"Pregnancy test":["PREGNANCY TEST :-||"],
+"Urine pregnancy test":["URINE PREGNANCY TEST :-||"],
 "Semen analysis":["#Seminal Fluid Examination","Period of Abstinence|days|3 - 5|05","Method of Collection|||Masturbation","##Physical Examination","Volume|ml|1.5 - 5.0|2.0","Colour||Greyish white / Milky white|Milky white","Consistency||Viscous / Homogenous|Hazy","##Chemical Examination","Reaction||Alkaline (pH 7.2 - 8.0)|Alkaline","##Microscopic Examination","Total Count|Millions/cc|20 - 120|70","Motility (1 hr after liquefaction)|%|\u2265 50|50 - 60","Motility (2 hrs after, at room temp.)|%|\u2265 40|30 - 40","Motility (3 hrs after, at room temp.)|%|\u2265 30|15 - 25","##Morphology","(a) Normal Spermatozoa|%|> 30|56","(b) Abnormal Spermatozoa|%|< 70|10","(c) Dead Spermatozoa|%|< 30|10","Pus Cells|/H.P.F|0 - 5|1 - 3","Epithelial Cells||Nil / A few|A few","Secondary Micro-organism||Nil|Nil","Spermatozoa (Sperm)|||4 - 6 H.P.F"],
 "Iron Profile-1 (Serum)":["#Clinical Biochemistry","##IRON PROFILE-1 (SERUM)","Iron|\u00b5g/dL|33 - 193","Iron Binding Capacity - Total (TIBC)|\u00b5g/dL|250 - 450","Transferrin|\u00b5g/dL|176 - 280","Transferrin Saturation|%|20 - 50"],
 "Calcium (Serum)":["#Clinical Biochemistry","##CALCIUM (SERUM)","Calcium|mg/dL|8.6 - 10.3"],
@@ -1892,6 +1892,7 @@ const P={
 "Stool routine":["#STOOL ROUTINE EXAMINATION","##Physical Examination","Colour||Brown|","Consistency||Semi-solid / Formed|","Mucus||Absent|","Blood||Absent|","Adult Worms||Absent|","##Chemical Examination","Reaction (pH)||Alkaline|","Occult Blood||Negative|","Reducing Substances||Absent|","##Microscopic Examination","Pus Cells||0 - 2 / hpf|","RBCs||Nil|","Ova||Not seen|","Cysts||Not seen|","Trophozoites||Not seen|","Undigested Food Particles||Nil|","Fat Globules||Nil|","Bacteria||Not seen|"],
 "Typhi dot":["#Serology","##Typhi dot",NEG("IgG"),NEG("IgM")]};
 try{if(!localStorage.getItem("lab-v158-pdf-simple")){var __mg=JSON.parse(localStorage.getItem("lab-v90-panels")||"{}")||{};["Urine routine (Simple)","Hb + Blood Sugar Random + Urine Routine (Simple)","Hb + Blood Sugar Random"].forEach(function(k){delete __mg[k]});localStorage.setItem("lab-v90-panels",JSON.stringify(__mg));localStorage.setItem("lab-v158-pdf-simple","1")}}catch(e){}
+try{["lab-v90-panels","lab-v90-panel-order"].forEach(function(key){var o=JSON.parse(localStorage.getItem(key)||"{}")||{};if(!("Pregnancy test" in o))return;var v=o["Pregnancy test"];if(Array.isArray(v))v=v.map(function(l){return typeof l==="string"?l.replace(/^PREGNANCY TEST/i,"URINE PREGNANCY TEST"):l});if(!("Urine pregnancy test" in o))o["Urine pregnancy test"]=v;delete o["Pregnancy test"];localStorage.setItem(key,JSON.stringify(o))})}catch(e){}
 try{window.__P0=Object.keys(P).reduce(function(o,k){o[k]=P[k].slice();return o},{});var __s=JSON.parse(localStorage.getItem("lab-v90-panels")||"{}");Object.keys(__s).forEach(function(k){if(__s[k]===null)delete P[k];else if(Array.isArray(__s[k]))P[k]=__s[k].slice()})}catch(e){}
 /* Saved panel display order shared by Settings and Result Entry. */
 window.__aplPanelOrder=(function(){try{return JSON.parse(localStorage.getItem("lab-v90-panel-order")||"{}")||{}}catch(e){return{}}})();
@@ -1934,12 +1935,13 @@ window.__aplGmapFor=function(n){
 };
 /* urine + blood on the same page for the combo (Result Entry -> same page) */
 function __combo1(name){try{var gm=window.__aplGmap&&window.__aplGmap[name],merged=false;if(gm){var gs=Object.keys(gm).map(function(k){return gm[k]});merged=gs.some(function(g){return /urine/i.test(g)})&&gs.some(function(g){return !/urine/i.test(g)})}if(name!==COMBO_ALL&&!merged)return;var u=document.getElementById("u36");if(u&&u.value!=="same"){u.value="same";u.dispatchEvent(new Event("change",{bubbles:true}))}}catch(e){}}
-const T={"Stool routine":["STOOL",2,["Stool routine"]],"Full Health Checkup (as per lab PDF)":["BLOOD",3,["Kidney Function Test (Complete)","Liver Function Test (Complete)","Calcium (Serum)","Lipid Profile (Complete)","HbA1c (Glycosylated Hemoglobin)","Glucose Fasting (Fluoride Plasma)","Iron Profile-1 (Serum)","ESR (Westergren)","CBC (automated)","CBC extra (RDW-CV / RDW-SD)","Blood grouping","Vitamin D Total (25-OH)","Vitamin B12 (Serum)","Thyroid Profile-I (T3 T4 TSH)"]],"Hematology + Biochemistry":["BLOOD",3,["Hematology","Biochemistry"]],"Blood routine (sugar, LFT, KFT, serology)":["BLOOD",3,["Hematology","Blood grouping","Biochemistry","Serology"]],"CBC (automated)":["BLOOD",3,["CBC (automated)"]],"Urine routine":["URINE",2,["Urine routine","Urine culture"]],"Urine routine (Simple)":["URINE",2,["Urine routine (Simple)"]],"Hb + Blood Sugar Random + Urine Routine (Simple)":["BLOOD",3,["Hb + Blood Sugar Random","Urine routine (Simple)"]],"Mantoux test (Immunology)":["BLOOD",3,["Immunology (Mantoux)"]],"Urine culture & sensitivity":["URINE",2,["Urine culture"]],"Pregnancy test":["URINE",1,["Pregnancy test"]],"Semen analysis":["SEMEN",2,["Semen analysis"]],"Typhi dot":["BLOOD",3,["Typhi dot"]],"Serology":["BLOOD",3,["Serology"]],"Complete LFT":["SERUM",3,["Liver Function Test (Complete)"]],"Complete KFT":["SERUM",3,["Kidney Function Test (Complete)"]],"Complete Lipid Profile":["SERUM",3,["Lipid Profile (Complete)"]]};
+const T={"Stool routine":["STOOL",2,["Stool routine"]],"Full Health Checkup (as per lab PDF)":["BLOOD",3,["Kidney Function Test (Complete)","Liver Function Test (Complete)","Calcium (Serum)","Lipid Profile (Complete)","HbA1c (Glycosylated Hemoglobin)","Glucose Fasting (Fluoride Plasma)","Iron Profile-1 (Serum)","ESR (Westergren)","CBC (automated)","CBC extra (RDW-CV / RDW-SD)","Blood grouping","Vitamin D Total (25-OH)","Vitamin B12 (Serum)","Thyroid Profile-I (T3 T4 TSH)"]],"Hematology + Biochemistry":["BLOOD",3,["Hematology","Biochemistry"]],"Blood routine (sugar, LFT, KFT, serology)":["BLOOD",3,["Hematology","Blood grouping","Biochemistry","Serology"]],"CBC (automated)":["BLOOD",3,["CBC (automated)"]],"Urine routine":["URINE",2,["Urine routine","Urine culture"]],"Urine routine (Simple)":["URINE",2,["Urine routine (Simple)"]],"Hb + Blood Sugar Random + Urine Routine (Simple)":["BLOOD",3,["Hb + Blood Sugar Random","Urine routine (Simple)"]],"Mantoux test (Immunology)":["BLOOD",3,["Immunology (Mantoux)"]],"Urine culture & sensitivity":["URINE",2,["Urine culture"]],"Urine pregnancy test":["URINE",1,["Urine pregnancy test"]],"Semen analysis":["SEMEN",2,["Semen analysis"]],"Typhi dot":["BLOOD",3,["Typhi dot"]],"Serology":["BLOOD",3,["Serology"]],"Complete LFT":["SERUM",3,["Liver Function Test (Complete)"]],"Complete KFT":["SERUM",3,["Kidney Function Test (Complete)"]],"Complete Lipid Profile":["SERUM",3,["Lipid Profile (Complete)"]]};
 /* v104: every test row carries a category / sample type (BLOOD, URINE, STOOL, SEMEN, SWAB ...) */
 function sampleOf(r){
   if(!r)return "BLOOD";
   const c=String(r.cat||r.sample_type||"").trim().toUpperCase();if(c)return c;
   const g=String(r.g||"");
+  if(/serum/i.test(g+" "+(r.n||""))&&/pregnancy/i.test(g+" "+(r.n||"")))return "BLOOD";
   if(/urine|urinary|pregnancy/i.test(g))return "URINE";
   if(/stool|faec|fecal/i.test(g))return "STOOL";
   if(/semen/i.test(g))return "SEMEN";
@@ -1953,7 +1955,7 @@ function sampleOf(r){
 function __cultNames(){try{if(window.__cultSet&&window.__cultSetSrc===(P["Urine culture"]||[]).length)return window.__cultSet;var st={};(P["Urine culture"]||[]).forEach(function(l){st[String(l).replace(/^>?#*/,"").split("|")[0].trim().toLowerCase()]=1});window.__cultSet=st;window.__cultSetSrc=(P["Urine culture"]||[]).length;return st}catch(e){return {}}}
 function __ug(r){r=r||{};var g=String(r.g||""),n=String(r.n||"").trim().toLowerCase();
  if(/culture|sensitivity/i.test(g)||/culture\s*&?\s*sensitivity/i.test(n)||(n&&__cultNames()[n]&&/urine|urinary|culture/i.test(g)))return "C";
- return /urine|urinary/i.test(g)?"U":/semen|seminal/i.test(g)?"S":/stool|faec|fecal/i.test(g)?"T":"B"}
+ return /urine|urinary/i.test(g)||(/pregnancy/i.test(g+" "+n)&&!/serum/i.test(g+" "+n))?"U":/semen|seminal/i.test(g)?"S":/stool|faec|fecal/i.test(g)?"T":"B"}
 function ensureCategory(list){(list||[]).forEach(r=>{if(r&&r.t==="test"&&!r.cat)r.cat=sampleOf(r)})}
 let rows=[];
 let undoStack=[], redoStack=[];
@@ -2069,6 +2071,10 @@ function draw(){
       const cells=["n","v","r"].map(k=>{
         const value=(k==="v"&&mode==="widal")?(r.titre??""):r[k];
         if(k==="v"){
+          const qp=window.__qualPref?window.__qualPref(r,mode):null;
+          if(qp==="manual")return `<input data-i="${i}" data-k="v" value="${E(value)}" placeholder="Write result" aria-label="Result" autocomplete="off" spellcheck="false">`;
+          if(qp==="select"){const opts=["","POSITIVE","NEGATIVE","Weak POSITIVE"],cur=(value||"").trim(),extra=cur&&!opts.some(o=>o.toLowerCase()===cur.toLowerCase())?`<option value="${E(cur)}" selected>${E(cur)}</option>`:"";
+            return `<select data-i="${i}" data-k="v" aria-label="Result">${opts.map(o=>`<option value="${o}"${o.toLowerCase()===cur.toLowerCase()?" selected":""}>${o||"Select…"}</option>`).join("")}${extra}</select>`}
           if(mode==="serology3"){
             const opts=["","POSITIVE","NEGATIVE","Weak POSITIVE"];
             const cur=(value||"").trim();
@@ -5103,7 +5109,7 @@ try{CUR=null;draw();rep()}catch(e){}
  }
  function drawChips(){
   setTimeout(()=>window.__v20r&&window.__v20r());
-  g("qChips").innerHTML=chips.map((c,i)=>`<span style="border:1px solid var(--ln);border-radius:14px;padding:3px 9px;font-size:12px;background:var(--sf)">${E(nm(c))} <b data-x="${i}" style="cursor:pointer;margin-left:4px">×</b></span>`).join("");
+  g("qChips").innerHTML=g("qMode").value==="manual"?"":chips.map((c,i)=>`<div class="apl-chosen"><span><b>${i+1}.</b> ${E(nm(c))}<small>${c[0]==="S"?"Test":c[0]==="P"?"Panel":"Template"}</small></span><button type="button" data-x="${i}" aria-label="Remove ${E(nm(c))}">✕ Remove</button></div>`).join("");
  }
  function build(p){
   let list=[],ti=null,cl=null,singles=[];
@@ -5304,7 +5310,7 @@ draw();rep();render();
  g("qSel").addEventListener("focus",fillSel);
  g("qSel").onchange=()=>{const v=g("qSel").value;if(v&&!chips.includes(v)){chips.push(v);drawChips()}g("qSel").value=""};
  g("qChips").onclick=e=>{const i=e.target.dataset.x;if(i!==undefined){chips.splice(+i,1);drawChips()}};
- g("qMode").onchange=()=>{const m=g("qMode").value==="manual";g("qSelWrap").style.display=m?"none":"";g("qManWrap").style.display=m?"":"none"};
+ g("qMode").onchange=()=>{const m=g("qMode").value==="manual";g("qSelWrap").style.display=m?"none":"";g("qManWrap").style.display=m?"":"none";drawChips()};
  g("qAdd").onclick=()=>{
   const pn=g("pn").value.trim();
   if(!pn){say("Enter the patient name first.");g("pn").focus();return}
@@ -5499,12 +5505,12 @@ draw();rep();render();
    g("qAdd").textContent="Save patient changes";render();g("pn").focus();say("Editing patient from "+fmtDay(ev.date)+". Update details/tests and save.");
   }
   if(ov){const p=DQ[ov.date]?.list.find(x=>x.id==ov.id);if(p){view=ov.date;load(p)}}
-  if(dv){const list=DQ[dv.date]?.list||[];DQ[dv.date].list=list.filter(x=>x.id!=dv.id);if(DQ[dv.date].act==dv.id)DQ[dv.date].act=null;save();render()}
+  if(dv){const p=DQ[dv.date]?.list.find(x=>x.id==dv.id);if(p)window.__sureAsk(p.pn,()=>{const D=DQ[dv.date];if(!D)return;D.list=D.list.filter(x=>x.id!=dv.id);if(D.act==dv.id)D.act=null;save();render()})}
  };
  g("qHist").onclick=e=>{
   const v=e.target.dataset.v,r=e.target.dataset.r;
   if(v){view=v;render();say("Viewing daily list of "+fmtDay(v)+".")}
-  if(r&&confirm("Delete the daily list of "+fmtDay(r)+"?")){delete DQ[r];if(view===r)view=todayKey();save();render()}
+  if(r)window.__sureAsk("the whole daily list of "+fmtDay(r),()=>{delete DQ[r];if(view===r)view=todayKey();save();render()});
  };
  g("qToday").onclick=()=>{view=todayKey();render()};
  window.__lqView=k=>{view=k||todayKey();render()};
@@ -5591,9 +5597,9 @@ draw();rep();render();
  "White Blood Cell (WBC) Count":"wbc tlc","Red Blood Cell (RBC) Count":"rbc","PCV (Packed Cell Volume)":"pcv","Hematocrit (HCT)":"hct","MCV (Mean Corpuscular Volume)":"mcv","MCH (Mean Corpuscular Hb)":"mch","MCHC":"mchc","RDW (Red Cell Distribution Width)":"rdw","Platelet Count":"plt platelet",
  "Absolute Neutrophil Count (ANC)":"anc","Absolute Lymphocyte Count (ALC)":"alc","Absolute Monocyte Count (AMC)":"amc","Absolute Eosinophil Count (AEC)":"aec","Absolute Basophil Count (ABC)":"abc",
  "Quantity":"qty","Colour":"color","Consistency":"cons","Specific Gravity":"sg","Reaction (pH)":"ph","Sugar":"usugar","Albumin":"ualb","Phosphate":"phosphate","Mucin":"mucin","Urates":"urates","Acetone Bodies":"ketone acetone","Bile Salt":"bs bilesalt","Bile Pigment":"bp bilepigment","Urobilinogen":"urobili","(a) Erythrocytes (RBCs)":"urbc","(b) Pus Cells (WBCs)":"pus uwbc","(c) Epithelial Cells":"epi","Casts (Cellular / Hyaline / Granular)":"cast casts","Chyle Test":"chyle",
- "Urine Culture Sensitivity Test":"uc urineculture cs","MANTOUX TEST (Dose: 10 TU)":"mt mantoux tb","PREGNANCY TEST :-":"upt preg pt","Spermatozoa (Sperm)":"sperm spermatozoa","Total Count":"sperm count","IgG":"typhiigg igg","IgM":"typhiigm igm"
+ "Urine Culture Sensitivity Test":"uc urineculture cs","MANTOUX TEST (Dose: 10 TU)":"mt mantoux tb","URINE PREGNANCY TEST :-":"upt preg pt pregnancy","Spermatozoa (Sperm)":"sperm spermatozoa","Total Count":"sperm count","IgG":"typhiigg igg","IgM":"typhiigm igm"
  };
- const PSHORT={"Hematology":"hem haem","ESR & coagulation":"esr bt ct coag","Blood grouping":"bg abo","Biochemistry":"bio chem","Liver Function Test (Complete)":"lft liver","Kidney Function Test (Complete)":"kft rft kidney renal","Lipid Profile (Complete)":"lipid lp","Widal test":"widal","Serology":"sero","CBC (automated)":"cbc","Urine routine":"urine re me","Urine culture":"uc culture","Immunology (Mantoux)":"mt mantoux","Pregnancy test":"upt preg","Semen analysis":"semen sa seminal sperm","Typhi dot":"typhi typhidot"};
+ const PSHORT={"Hematology":"hem haem","ESR & coagulation":"esr bt ct coag","Blood grouping":"bg abo","Biochemistry":"bio chem","Liver Function Test (Complete)":"lft liver","Kidney Function Test (Complete)":"kft rft kidney renal","Lipid Profile (Complete)":"lipid lp","Widal test":"widal","Serology":"sero","CBC (automated)":"cbc","Urine routine":"urine re me","Urine culture":"uc culture","Immunology (Mantoux)":"mt mantoux","Urine pregnancy test":"upt preg pregnancy","Semen analysis":"semen sa seminal sperm","Typhi dot":"typhi typhidot"};
  function auto(n){const out=[];const par=String(n).match(/\(([^)]+)\)/);if(par){const p=par[1].toLowerCase().replace(/[^a-z0-9]/g,"");if(p.length>=2&&p.length<=8)out.push(p)}
   const ini=String(n).replace(/\(.*?\)/g,"").split(/[^A-Za-z0-9]+/).filter(Boolean).map(w=>w[0]).join("").toLowerCase();if(ini.length>=2)out.push(ini);return out.join(" ")}
  const cache={};
@@ -6366,7 +6372,7 @@ if(hbd){const dv=hbd.parentElement,w=document.createElement("div");w.innerHTML='
  f.onchange=()=>{window.__hbF69=f.value==="69";S("arpan-hbf",f.value);fire(hbd,"change")};
  setTimeout(()=>fire(hbd,"change"),300)}
 /* ===== Result Entry: Blood/Urine + column show/hide ===== */
-const isU=r=>/urine|urinary|semen|seminal|stool|faec|fecal/i.test(r.g||"");
+const isU=r=>{const a=(r.g||"")+" "+(r.n||"");if(/pregnancy/i.test(a))return !/serum/i.test(a);return /urine|urinary|semen|seminal|stool|faec|fecal/i.test(r.g||"")};
 /* v180: "Together" is the default for urine / semen / stool too */
 if(!G("arpan-v180-together",0)){S("arpan-v180-together",1);if(G("arpan-urmode","page")==="page")S("arpan-urmode","same")}
 let UM=G("arpan-urmode","same"),CC=Object.assign({t:1,r:1,u:1,g:1,collapse:0},G("arpan-cols",{}));
@@ -7314,8 +7320,9 @@ const dq=$("dailyQueue");let weekEl;
 if(dq){weekEl=document.createElement("details");weekEl.id="v63Week";weekEl.innerHTML="<summary>📆 Last 7 days — date by date (all saved patients)</summary><div id='v63WeekBody' style='margin-top:6px'></div>";dq.appendChild(weekEl);weekEl.addEventListener("toggle",weekDraw)}
 function allByDay(){const m={},q=window.__lq;q&&Object.keys(q.get()).forEach(k=>m[k]=(q.get()[k].list||[]).map(p=>({p,src:"dq",k})));
  (typeof HI!=="undefined"?HI:[]).forEach(h=>{const mm=String(h.dt||"").match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);let k=mm?(mm[3].length===2?"20"+mm[3]:mm[3])+"-"+mm[2].padStart(2,"0")+"-"+mm[1].padStart(2,"0"):dk(new Date(+h.id||Date.now()));m[k]=m[k]||[];if(!m[k].some(x=>x.p.pn===h.pn&&String(x.p.pid||"")===String(h.pid||"")))m[k].push({p:h,src:"hi",k})});return m}
-function weekDraw(){const b=$("v63WeekBody");if(!b)return;const m=allByDay();let h="";for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),l=m[k]||[];h+=`<details ${i===0?"open":""} data-d="${k}"><summary><b>${fmt(k)}</b>${i===0?" (today)":""} — ${l.length} patient(s)</summary>${l.map((x,j)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid #d7e5f5"><span style="flex:1 1 220px">${j+1}. ${esc(x.p.pn||"-")} · ${esc(x.p.ag||"")} ${esc(x.p.gd||"")} · ID ${esc(x.p.pid||"")}</span><button type="button" data-wk="${k}" data-wj="${j}" data-wa="o" style="width:auto">Open</button><button type="button" data-wk="${k}" data-wj="${j}" data-wa="e" style="width:auto">Edit</button></div>`).join("")||'<div class="t" style="padding:2px 8px">No patients</div>'}</details>`}b.innerHTML=h}
+function weekDraw(){const b=$("v63WeekBody");if(!b)return;const m=allByDay();let h="";for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),l=m[k]||[];h+=`<details ${i===0?"open":""} data-d="${k}"><summary><b>${fmt(k)}</b>${i===0?" (today)":""} — ${l.length} patient(s)</summary>${l.map((x,j)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid #d7e5f5"><span style="flex:1 1 220px">${j+1}. ${esc(x.p.pn||"-")} · ${esc(x.p.ag||"")} ${esc(x.p.gd||"")} · ID ${esc(x.p.pid||"")}</span><button type="button" data-wk="${k}" data-wj="${j}" data-wa="o" style="width:auto">Open</button><button type="button" data-wk="${k}" data-wj="${j}" data-wa="e" style="width:auto">Edit</button>${x.src==="dq"?`<button type="button" data-wk="${k}" data-wj="${j}" data-wa="d" class="apl-del" style="width:auto">Delete</button>`:""}</div>`).join("")||'<div class="t" style="padding:2px 8px">No patients</div>'}</details>`}b.innerHTML=h}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-wa]");if(!t)return;e.preventDefault();const k=t.dataset.wk,x=(allByDay()[k]||[])[+t.dataset.wj];if(!x)return;
+ if(t.dataset.wa==="d"){window.__sureDel(window.__lq.get()[k],x.p,weekDraw);return}
  const q=window.__lq,edit=t.dataset.wa==="e",go=n=>document.querySelector('#dbSide [data-go="'+n+'"]')?.click();
  if(x.src==="dq"){window.__lqView(k);q.load(x.p);q.day().act=x.p.id;q.save();q.render();if(edit)window.__apxEdit(x.p.id);else go("report")}
  else{loadP(x);go(edit?"patient":"report")}});
@@ -9632,44 +9639,109 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  <nav class="bill-nav"><button data-bill-tab="generate" class="active">＋ Generate New Bill</button><button data-bill-tab="history">▤ Bill History</button><button data-bill-tab="rates">₹ Test Rate List</button></nav>
  <main class="bill-main">
  <section class="bill-view active" data-bill-view="generate"><div class="bill-card"><h3>Patient Information</h3><div class="bill-grid"><div><label>Patient Name *</label><input id="billPatient" placeholder="Enter patient name"></div><div><label>Mobile Number</label><input id="billMobile" inputmode="tel" placeholder="Mobile number"></div><div><label>Age</label><input id="billAge" placeholder="Age"></div><div><label>Gender</label><select id="billGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div><div><label>Patient ID</label><input id="billPatientId" placeholder="Patient ID"></div><div><label>Bill Date</label><input id="billDate" type="date"></div></div></div>
- <div class="bill-card"><h3>Test Bill &amp; Rate Details</h3><div class="bill-search"><div><label>Search test by name or shortcut</label><input id="billSearch" placeholder="e.g. Hb, CBC, ESR, SGPT"></div><div><label>Filter / Search Panel Name</label><input id="billPanelSearch" placeholder="e.g. Hematology, Biochemistry"></div></div><div class="bill-actions"><button class="bill-muted" id="billAddPanel">＋ Add all tests from selected panel</button><select id="billPanelSelect" style="max-width:320px"><option value="">Select panel…</option></select></div><div id="billMatches" class="bill-list" aria-live="polite"></div><h3 style="margin-top:16px">Selected Tests</h3><div class="bill-list"><table><thead><tr><th>Test</th><th>Panel</th><th>Qty</th><th>Rate (₹)</th><th>Disc. % <input type="number" id="billDiscAll" min="0" max="100" placeholder="All" title="Discount % for all tests"></th><th>Amount (₹)</th><th></th></tr></thead><tbody id="billLines"><tr><td colspan="7" class="bill-note">Search and add tests to this bill.</td></tr></tbody></table><label id="billDiscShowRow"><input type="checkbox" id="billDiscShow"> प्रिंट बिल पर Discount दिखाएँ</label></div><div class="bill-total" id="billTotal">Total: ₹0.00</div><div class="bill-actions"><button class="bill-primary" id="billSave">💾 Save Bill to Bill History</button><button class="bill-muted" id="billNew">＋ New / Clear Bill</button><button class="bill-muted" id="billPrint">🖨 Print Bill</button></div><p class="bill-note">Bills and edited test rates are saved in this browser on this device. Rate edits apply to future bills and can be changed again.</p></div></section>
+ <div class="bill-card"><h3>Test Bill &amp; Rate Details</h3><div class="bill-search"><div><label>Search test by name or shortcut</label><input id="billSearch" placeholder="e.g. Hb, CBC, ESR, SGPT"></div><div><label>Filter / Search Panel Name</label><input id="billPanelSearch" placeholder="e.g. Hematology, Biochemistry"></div></div><div class="bill-actions"><button class="bill-muted" id="billAddPanel">＋ Add all tests from selected panel</button><select id="billPanelSelect" style="max-width:320px"><option value="">Select panel…</option></select></div><div id="billMatches" class="bill-list" aria-live="polite"></div><h3 style="margin-top:16px">Selected Tests</h3><div class="bill-list"><label id="billPanelModeRow"><input type="checkbox" id="billPanelMode"><span>Panel-wise billing (price on panel)</span></label><table><thead><tr><th>Test</th><th>Panel</th><th>Qty</th><th>Rate (₹)</th><th>Disc. % <input type="number" id="billDiscAll" min="0" max="100" placeholder="All" title="Discount % for all tests"></th><th>Amount (₹)</th><th></th></tr></thead><tbody id="billLines"><tr><td colspan="7" class="bill-note">Search and add tests to this bill.</td></tr></tbody></table><label id="billDiscShowRow"><input type="checkbox" id="billDiscShow"> प्रिंट बिल पर Discount दिखाएँ</label></div><div class="bill-total" id="billTotal">Total: ₹0.00</div><div class="bill-actions"><button class="bill-primary" id="billSave">💾 Save Bill to Bill History</button><button class="bill-muted" id="billNew">＋ New / Clear Bill</button><button class="bill-muted" id="billPrint">🖨 Print Bill</button></div><p class="bill-note">Bills and edited test rates are saved in this browser on this device. Rate edits apply to future bills and can be changed again.</p></div></section>
  <section class="bill-view" data-bill-view="history"><div class="bill-card"><h3>Saved Bill History</h3><div id="billHistoryList"></div></div></section>
  <section class="bill-view" data-bill-view="rates"><div class="bill-card"><h3>Test Rate List — Edit &amp; Save All Rates</h3><input id="rateSearch" placeholder="Search test, shortcut or panel…"><div class="bill-list" style="max-height:65vh"><table><thead><tr><th>Test Name</th><th>Panel</th><th>Shortcut</th><th>Rate (₹)</th></tr></thead><tbody id="rateRows"></tbody></table></div><div class="bill-actions"><button class="bill-primary" id="rateSave">💾 Save All Test Rates</button></div><p class="bill-note">Every test in the available test catalogue is listed. Enter the rate and save; the saved rate will automatically appear when adding that test to a bill.</p></div></section>
  </main>`;document.body.appendChild(root);
  const panels=()=>[...new Set(unique().map(x=>x.panel))].sort();
- function initPanels(){const s=$('billPanelSelect');if(s)s.innerHTML='<option value="">Select panel…</option>'+panels().map(x=>`<option>${safe(x)}</option>`).join('')}
- function rates(){return read(keyRates,{})}function saveRates(){const obj={};document.querySelectorAll('[data-rate-key]').forEach(i=>obj[i.dataset.rateKey]=Math.max(0,Number(i.value)||0));write(keyRates,obj)}
+ /* panel billing: several tests -> one priced line */
+  let panelMode=false,memo={};try{panelMode=localStorage.getItem('arpan-bill-panelmode')==='1'}catch(e){}
+  const clean=s=>String(s||'').replace(/^[#>*\s]+/,'').trim();
+  function ctx(pn,name){let sec='',head='',cbc=false;const l=(typeof P!=='undefined'&&P[pn])||[];
+    for(const s of l){if(typeof s!=='string')continue;if(s.startsWith('##')){head=clean(s);if(/cbc|complete blood/i.test(head))cbc=true}else if(s.startsWith('#')){sec=clean(s);head='';cbc=false}else if(clean(s.split('|')[0]).toLowerCase()===String(name).toLowerCase())return{sec,head,cbc}}
+    return{sec:'',head:'',cbc:false}}
+  const item=(panel,name,c)=>({k:panel+'|'+name,name,panel,...(c||ctx(panel,name))});
+  const isDlc=n=>/^(neutrophil|lymphocyte|eosinophil|monocyte|basophil)s?\b/i.test(n.trim());
+  const isTlc=n=>/^tlc\b|total\s*(leu[ck]ocyte|w\.?\s*b\.?\s*c)|t\.\s*c\.\s*of\s*w/i.test(n);
+  function fixed(t){const w=[t.panel,t.sec,t.head].join(' '),n=t.name;
+    if(/urine\s*culture/i.test(w))return'Urine Culture & Sensitivity';
+    if(/urine\s*routine/i.test(t.panel+' '+t.sec))return'Urine Routine';
+    if(/stool/i.test(t.panel+' '+t.sec))return'Stool Routine';
+    if(/semen|seminal/i.test(t.panel+' '+t.sec))return'Semen Analysis';
+    if(t.cbc||/\bcbc\b/i.test(t.panel)||/^cbc$/i.test(n))return'CBC';
+    if(/widal/i.test(n))return'Widal Test';
+    if(/^(abo\b|abo blood|rh\s*(type|factor|typing)|blood group)/i.test(n))return'Blood Grouping';
+    if(/\besr\b/i.test(n))return'ESR';
+    return''}
+  function headName(t){const h=t.head;
+    if(/widal/i.test(h))return'';
+    if(/liver function/i.test(h))return'Liver Function Test (LFT)';
+    if(/kidney function/i.test(h))return'Kidney Function Test (KFT)';
+    if(/lipid/i.test(h))return'Lipid Profile';
+    if(h&&!/differential|total count|esr|troponin|indices/i.test(h))return h;
+    if(!h&&t.panel&&!/^(hematology|haematology|biochemistry|serology|other|esr & coagulation)$/i.test(t.panel))return t.panel;
+    return''}
+  function group(items){
+    const count={};items.forEach(t=>{if(!fixed(t)){const h=headName(t);if(h)count[h]=(count[h]||0)+1}});
+    const tlc=items.find(t=>!fixed(t)&&isTlc(t.name)),hasDlc=items.some(t=>!fixed(t)&&isDlc(t.name));
+    const out=new Map(),put=(key,name,panel,t,show,first)=>{let g=out.get(key);if(!g){g={key,name,panel,show,src:[]};out.set(key,g)}first?g.src.unshift(t):g.src.push(t)};
+    items.forEach(t=>{const f=fixed(t);
+      if(f)return put('GRP|'+f,f,'Panel',t,false);
+      if(isDlc(t.name)||isTlc(t.name)){
+        if(panelMode){const nm=tlc&&hasDlc?'TLC, DLC':tlc?'TLC':'DLC';return put('GRP|'+nm,nm,'Panel',t,false,isTlc(t.name))}
+        if(hasDlc){if(tlc)return put(tlc.k,tlc.name,tlc.panel,t,true,t===tlc);return put('GRP|DLC','Differential Leukocyte Count (DLC)','Panel',t,true)}}
+      const h=headName(t),bil=/bilirubin/i.test(t.name);
+      if(panelMode&&h&&count[h]>1){const onlyBil=items.filter(x=>!fixed(x)&&headName(x)===h).every(x=>/bilirubin/i.test(x.name));if(!onlyBil)return put('GRP|'+h,h,'Panel',t,false)}
+      if(bil)return put('GRP|Serum Bilirubin','Serum Bilirubin','Panel',t,false);
+      put(t.k,t.name,t.panel,t,false)});
+    return[...out.values()]}
+  function lastRate(key){const r=Number(rates()[key]||0);if(r)return r;for(const b of read(keyBills,[])){const t=(b.tests||[]).find(t=>t.key===key);if(t&&t.rate)return t.rate}return 0}
+  const itemsOf=()=>bill.flatMap(x=>x.src&&x.src.length?x.src:[item(x.panel,x.name)]);
+  function regroup(items){
+    bill.forEach(x=>memo[x.key]={rate:x.rate,qty:x.qty,disc:x.disc,show:x.show});
+    const disc=bill.length&&bill.every(z=>z.disc===bill[0].disc)?bill[0].disc||0:0,seen=new Set();
+    items=items.filter(t=>!seen.has(t.k)&&seen.add(t.k));
+    const kept=bill.filter(x=>x.key.startsWith('MRG|')),used=new Set(kept.flatMap(x=>x.src.map(t=>t.k)));
+    bill=kept.concat(group(items.filter(t=>!used.has(t.k))).map(g=>{const m=memo[g.key];return{...g,qty:m?m.qty:1,rate:m?m.rate:lastRate(g.key),disc:m?m.disc||0:disc,show:m&&g.src.length>1&&m.show!==undefined?m.show:g.show}}));
+    renderBill()}
+  /* panel names that can be priced once in the Test Rate List */
+  const groupNames=()=>{const all=unique().map(x=>item(x.panel,x.name)),m=new Set(['TLC','DLC','TLC, DLC','Serum Bilirubin']),c={};
+    all.forEach(t=>{const f=fixed(t);if(f)m.add(f);else{const h=headName(t);if(h){const k=t.panel+'|'+h;c[k]=(c[k]||0)+1;if(c[k]>1)m.add(h)}}});return[...m].sort()};
+  function initPanels(){const s=$('billPanelSelect');if(s)s.innerHTML='<option value="">Select panel…</option>'+panels().map(x=>`<option>${safe(x)}</option>`).join('')}
+ function rates(){return read(keyRates,{})}function saveRates(){const obj=rates();document.querySelectorAll('[data-rate-key]').forEach(i=>obj[i.dataset.rateKey]=Math.max(0,Number(i.value)||0));write(keyRates,obj)}
  function renderMatches(){const q=($('billSearch').value||'').trim().toLowerCase(),pq=($('billPanelSearch').value||'').trim().toLowerCase();const list=unique().filter(x=>{const sh=short(x.name).toLowerCase();return (!q||x.name.toLowerCase().includes(q)||sh.includes(q)||x.panel.toLowerCase().includes(q))&&(!pq||x.panel.toLowerCase().includes(pq))}).slice(0,100),r=rates();$('billMatches').innerHTML=list.length?'<table><thead><tr><th>Test</th><th>Panel</th><th>Shortcut</th><th>Rate ₹</th><th></th></tr></thead><tbody>'+list.map(x=>{const k=x.panel+'|'+x.name;return `<tr><td>${safe(x.name)}</td><td>${safe(x.panel)}</td><td>${safe(short(x.name))}</td><td>₹${Number(r[k]||0).toFixed(2)}</td><td><button class="bill-primary" data-add-test="${safe(k)}">＋ Add</button></td></tr>`}).join('')+'</tbody></table>':'<div style="padding:12px">No matching tests found. Try another test shortcut or panel name.</div>'}
- function addTest(k){const x=unique().find(z=>z.panel+'|'+z.name===k);if(!x)return;if(bill.some(z=>z.key===k)){alert('This test is already added.');return}const rate=Number(rates()[k]||0);bill.push({key:k,name:x.name,panel:x.panel,qty:1,rate,disc:bill.length&&bill.every(z=>z.disc===bill[0].disc)?bill[0].disc||0:0});renderBill()}
- function renderBill(){$('billLines').innerHTML=bill.length?bill.map((x,i)=>`<tr><td>${safe(x.name)}</td><td>${safe(x.panel)}</td><td><input type="number" min="1" step="1" value="${x.qty}" data-line="${i}" data-field="qty"></td><td><input type="number" min="0" step="0.01" value="${x.rate}" data-line="${i}" data-field="rate"></td><td><input type="number" min="0" max="100" step="0.01" value="${x.disc||0}" data-line="${i}" data-field="disc"></td><td>₹${net(x).toFixed(2)}</td><td><button class="bill-danger" data-remove-line="${i}">✕</button></td></tr>`).join(''):'<tr><td colspan="7" class="bill-note">Search and add tests to this bill.</td></tr>';const da=$('billDiscAll');if(da&&document.activeElement!==da)da.value=bill.length&&bill.every(x=>x.disc===bill[0].disc)&&bill[0].disc?bill[0].disc:'';showTotal()}
-  function net(x){return Math.round(x.qty*x.rate*(100-(x.disc||0)))/100}
+   function addTest(k){const x=unique().find(z=>z.panel+'|'+z.name===k);if(!x)return;const cur=itemsOf();if(cur.some(t=>t.k===k)){alert('This test is already added.');return}regroup([...cur,item(x.panel,x.name)])}
+  function renderBill(){const pm=$('billPanelMode');if(pm)pm.checked=panelMode;
+    $('billLines').innerHTML=bill.length?bill.map((x,i)=>{const many=x.src&&x.src.length>1,led=many&&!x.key.startsWith('GRP|');
+      return `<tr><td><input type="checkbox" class="bill-pick" data-pick="${i}" aria-label="Select for merge"> ${safe(x.name)}${many?` <button type="button" class="bill-muted bill-tg" data-tests="${i}">${x.show?'▾':'▸'} Tests</button>`:''}</td><td>${safe(x.panel)}</td><td><input type="number" min="1" step="1" value="${x.qty}" data-line="${i}" data-field="qty"></td><td><input type="number" min="0" step="0.01" value="${x.rate||''}" data-line="${i}" data-field="rate"></td><td><input type="number" min="0" max="100" step="0.01" value="${x.disc||''}" data-line="${i}" data-field="disc"></td><td>${x.rate?'₹'+net(x).toFixed(2):''}</td><td><button class="bill-danger" data-remove-line="${i}">✕</button></td></tr>`+(many&&x.show?x.src.slice(led?1:0).map(t=>`<tr class="bill-sub"><td style="padding-left:28px">↳ ${safe(t.name)}</td><td colspan="6"></td></tr>`).join(''):'')}).join(''):'<tr><td colspan="7" class="bill-note">Search and add tests to this bill.</td></tr>';
+    const da=$('billDiscAll');if(da&&document.activeElement!==da)da.value=bill.length&&bill.every(x=>x.disc===bill[0].disc)&&bill[0].disc?bill[0].disc:'';showTotal()}
+function net(x){return Math.round(x.qty*x.rate*(100-(x.disc||0)))/100}
   function sums(){const gross=bill.reduce((a,x)=>a+x.qty*x.rate,0),total=bill.reduce((a,x)=>a+net(x),0);return{gross,total,off:gross-total}}
   function showTotal(){const s=sums();$('billTotal').textContent=(s.off>0.004?'Subtotal: ₹'+s.gross.toFixed(2)+'  −  Discount: ₹'+s.off.toFixed(2)+'  =  ':'')+'Total: ₹'+s.total.toFixed(2)}
- function resetBill(){window.__billRef='';bill=[];currentId=null;['billPatient','billMobile','billAge','billPatientId'].forEach(id=>$(id).value='');$('billGender').value='';if($('billTitle')){$('billTitle').value='';$('billAgeUnit').value='Years'}$('billDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('billSearch').value='';$('billPanelSearch').value='';renderMatches();renderBill()}
- function saveBill(){const patient=$('billPatient').value.trim();if(!patient){alert('Please enter patient name.');$('billPatient').focus();return}if(!bill.length){alert('Please add at least one test to the bill.');return}const item={id:currentId||('BILL-'+Date.now()),ref:window.__billRef||'',patient,mobile:$('billMobile').value,age:$('billAge').value,title:($('billTitle')||{}).value||'',ageUnit:($('billAgeUnit')||{}).value||'Years',gender:$('billGender').value,patientId:$('billPatientId').value,date:$('billDate').value||new Date().toISOString().slice(0,10),tests:bill.map(x=>({...x})),total:sums().total,updatedAt:new Date().toISOString()};const all=read(keyBills,[]),i=all.findIndex(x=>x.id===item.id);if(i>=0)all[i]=item;else all.unshift(item);if(write(keyBills,all)){currentId=item.id;renderHistory();alert('Bill saved successfully in Bill History.')}}
+ function resetBill(){window.__billRef='';bill=[];memo={};currentId=null;['billPatient','billMobile','billAge','billPatientId'].forEach(id=>$(id).value='');$('billGender').value='';if($('billTitle')){$('billTitle').value='';$('billAgeUnit').value='Years'}$('billDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('billSearch').value='';$('billPanelSearch').value='';renderMatches();renderBill()}
+ const picked=()=>[...root.querySelectorAll('.bill-pick:checked')].map(c=>Number(c.dataset.pick));
+ function mergePicked(){const ix=picked();if(ix.length<2){alert('Merge के लिए कम से कम 2 test select करें।');return}
+  const sel=ix.map(i=>bill[i]),same=sel.every(x=>(x.disc||0)===(sel[0].disc||0)),nm=$('billMergeName').value.trim()||sel.map(x=>x.name).join(' + ');
+  const m={key:'MRG|'+Date.now(),name:nm,panel:'Merged',qty:1,rate:Math.round(sel.reduce((a,x)=>a+(same?x.qty*x.rate:net(x)),0)*100)/100,disc:same?sel[0].disc||0:0,show:false,
+   src:sel.flatMap(x=>x.src&&x.src.length?x.src:[item(x.panel,x.name)]),prev:sel.map(x=>({...x}))};
+  bill=bill.flatMap((x,i)=>i===ix[0]?[m]:ix.includes(i)?[]:[x]);$('billMergeName').value='';renderBill()}
+ function unmergePicked(){const ix=picked();if(!ix.some(i=>bill[i].prev)){alert('पहले कोई merged line select करें।');return}
+  bill=bill.flatMap((x,i)=>ix.includes(i)&&x.prev?x.prev:[x]);renderBill()}
+ (()=>{const d=document.createElement('div');d.id='billMergeBar';d.innerHTML='<input id="billMergeName" placeholder="Merged test का नाम (optional)"><button type="button" id="billMerge">🔗 Merge selected</button><button type="button" id="billUnmerge">✂ Unmerge</button>';
+  $('billLines').closest('.bill-list').prepend(d);$('billMerge').onclick=mergePicked;$('billUnmerge').onclick=unmergePicked})();
+ function saveBill(){const patient=$('billPatient').value.trim();if(!patient){alert('Please enter patient name.');$('billPatient').focus();return}if(!bill.length){alert('Please add at least one test to the bill.');return}const item={id:currentId||('BILL-'+Date.now()),ref:window.__billRef||'',patient,mobile:$('billMobile').value,age:$('billAge').value,title:($('billTitle')||{}).value||'',ageUnit:($('billAgeUnit')||{}).value||'Years',gender:$('billGender').value,patientId:$('billPatientId').value,date:$('billDate').value||new Date().toISOString().slice(0,10),panelMode,tests:bill.map(x=>({...x})),total:sums().total,updatedAt:new Date().toISOString()};const all=read(keyBills,[]),i=all.findIndex(x=>x.id===item.id);if(i>=0)all[i]=item;else all.unshift(item);if(write(keyBills,all)){currentId=item.id;renderHistory();alert('Bill saved successfully in Bill History.')}}
  function renderHistory(){const a=read(keyBills,[]);$('billHistoryList').innerHTML=a.length?a.map(x=>`<div class="bill-history-item"><div><b>${safe(x.patient)}</b><div class="bill-note">${safe(x.id)} · ${safe(x.date)} · ${x.tests.length} test(s) · ₹${Number(x.total).toFixed(2)}</div></div><div class="bill-actions"><button class="bill-muted" data-load-bill="${safe(x.id)}">Open / Edit</button><button class="bill-danger" data-delete-bill="${safe(x.id)}">Delete</button></div></div>`).join(''):'<p class="bill-note">No saved bills yet. Create a bill and select “Save Bill to Bill History”.</p>'}
- function openSaved(id){const x=read(keyBills,[]).find(v=>v.id===id);if(!x)return;currentId=x.id;window.__billRef=x.ref||'';bill=x.tests.map(t=>({...t}));$('billPatient').value=x.patient||'';$('billMobile').value=x.mobile||'';$('billAge').value=x.age||'';if($('billTitle')){$('billTitle').value=x.title||'';$('billAgeUnit').value=x.ageUnit||'Years'}$('billGender').value=x.gender||'';$('billPatientId').value=x.patientId||'';$('billDate').value=x.date||'';show('generate');renderBill()}
- function renderRates(){const q=($('rateSearch').value||'').toLowerCase(),r=rates();$('rateRows').innerHTML=unique().filter(x=>!q||x.name.toLowerCase().includes(q)||x.panel.toLowerCase().includes(q)||short(x.name).toLowerCase().includes(q)).map(x=>{const k=x.panel+'|'+x.name;return `<tr><td>${safe(x.name)}</td><td>${safe(x.panel)}</td><td>${safe(short(x.name))}</td><td><input type="number" min="0" step="0.01" value="${Number(r[k]||0)}" data-rate-key="${safe(k)}" aria-label="Rate for ${safe(x.name)}"></td></tr>`}).join('')}
+ function openSaved(id){const x=read(keyBills,[]).find(v=>v.id===id);if(!x)return;currentId=x.id;window.__billRef=x.ref||'';bill=x.tests.map(t=>({...t}));memo={};panelMode=!!x.panelMode;$('billPatient').value=x.patient||'';$('billMobile').value=x.mobile||'';$('billAge').value=x.age||'';if($('billTitle')){$('billTitle').value=x.title||'';$('billAgeUnit').value=x.ageUnit||'Years'}$('billGender').value=x.gender||'';$('billPatientId').value=x.patientId||'';$('billDate').value=x.date||'';show('generate');renderBill()}
+ function renderRates(){const q=($('rateSearch').value||'').toLowerCase(),r=rates();$('rateRows').innerHTML=groupNames().filter(n=>!q||n.toLowerCase().includes(q)).map(n=>`<tr><td><b>${safe(n)}</b></td><td>Panel price</td><td></td><td><input type="number" min="0" step="0.01" value="${r['GRP|'+n]||''}" data-rate-key="${safe('GRP|'+n)}" aria-label="Panel rate for ${safe(n)}"></td></tr>`).join('')+unique().filter(x=>!q||x.name.toLowerCase().includes(q)||x.panel.toLowerCase().includes(q)||short(x.name).toLowerCase().includes(q)).map(x=>{const k=x.panel+'|'+x.name;return `<tr><td>${safe(x.name)}</td><td>${safe(x.panel)}</td><td>${safe(short(x.name))}</td><td><input type="number" min="0" step="0.01" value="${Number(r[k]||0)||''}" data-rate-key="${safe(k)}" aria-label="Rate for ${safe(x.name)}"></td></tr>`}).join('')}
  function show(tab){active=tab;root.querySelectorAll('[data-bill-view]').forEach(x=>x.classList.toggle('active',x.dataset.billView===tab));root.querySelectorAll('[data-bill-tab]').forEach(x=>x.classList.toggle('active',x.dataset.billTab===tab));if(tab==='history')renderHistory();if(tab==='rates')renderRates()}
  window.__billFor=p=>{resetBill();const all=unique(),low=s=>String(s||'').trim().toLowerCase(),saved=read(keyBills,[]);
-   let names=[];(p.tests||[]).forEach(c=>{const v=String(c).slice(2).split('\u0001');names.push(c[0]==='S'?[v[0],v[1]]:['Panel',v.join(' ')])});
-   if(names.length)(p.manual||[]).forEach(l=>{const n=String(l).split(/[|=:,\t]/)[0].trim();if(n)names.push(['Other',n])});
-   else{let r=p.rows;if(!r||!r.length){try{r=window.__snapRows(p,window.__lq.build(p)).rows}catch(e){r=[]}}
-    (r||[]).filter(x=>x.t==='test'&&x.n).forEach(x=>names.push(['',x.n]))}
-   names.forEach(([pn,n])=>{const x=all.find(z=>low(z.name)===low(n)&&(!pn||z.panel===pn))||all.find(z=>low(z.name)===low(n)),panel=x?x.panel:(pn||'Other'),name=x?x.name:n,key=panel+'|'+name;
-    if(bill.some(z=>z.key===key))return;let rate=Number(rates()[key]||0);
-    if(!rate)for(const b of saved){const t=b.tests.find(t=>t.key===key);if(t&&t.rate){rate=t.rate;break}}
-    bill.push({key,name,panel,qty:1,rate})});
-   const ag=String(p.ag||''),m=ag.match(/\d+(\.\d+)?/),old=saved.find(b=>p.pid&&b.patientId===p.pid&&b.patient===p.pn&&b.mobile);
+       const items=[],add=(pn,n,c)=>{const x=all.find(z=>low(z.name)===low(n)&&(!pn||z.panel===pn))||all.find(z=>low(z.name)===low(n)),panel=x?x.panel:(pn||'Other'),name=x?x.name:n;items.push(item(panel,name,c&&(c.sec||c.head)?c:null))};
+    (p.tests||[]).forEach(c=>{const v=String(c).slice(2).split('\u0001');if(c[0]==='S')return add(v[0],v[1]);const pn=v.find(s=>all.some(z=>z.panel===s));if(pn)all.filter(z=>z.panel===pn).forEach(z=>add(pn,z.name));else add('Panel',v.join(' '))});
+    if(items.length)(p.manual||[]).forEach(l=>{const n=String(l).split(/[|=:,\t]/)[0].replace(/^[>\s]+/,'').trim();if(n&&n[0]!=='#')add('Other',n)});
+    else{let r=p.rows;if(!r||!r.length){try{r=window.__snapRows(p,window.__lq.build(p)).rows}catch(e){r=[]}}
+      let sec='',head='',cbc=false;(r||[]).forEach(x=>{if(x.t==='sec'){sec=clean(x.n);head='';cbc=false}else if(x.t==='sub'){head=clean(x.n)}else if(x.t==='test'&&x.n){add('',x.n,{sec,head,cbc})}if(x.t!=='test'&&/cbc|complete blood/i.test(x.n||''))cbc=true})}
+    memo={};regroup(items);
+const ag=String(p.ag||''),m=ag.match(/\d+(\.\d+)?/),old=saved.find(b=>p.pid&&b.patientId===p.pid&&b.patient===p.pn&&b.mobile);
    $('billPatient').value=p.pn||'';$('billAge').value=m?m[0]:'';if($('billAgeUnit'))$('billAgeUnit').value=/m/i.test(ag)?'Months':/d/i.test(ag)?'Days':'Years';
    const g=$('billGender'),f=low(p.gd)[0];const o=[...g.options||[]].find(o=>f&&low(o.text)[0]===f);g.value=o?o.value:'';
    $('billPatientId').value=p.pid||'';$('billMobile').value=p.mobile||(old?old.mobile:'');window.__billRef=p.rb||'Self';
    open('generate');renderMatches();const bm=$('billMatches');bm&&bm.classList.remove('show');setTimeout(()=>$('billMobile').focus(),80)};
   function open(tab='generate'){root.classList.add('open');show(tab);if(!$('billDate').value)$('billDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);renderMatches();renderBill()}
- root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-bill-close')){root.classList.remove('open');return}if(b.dataset.billTab){show(b.dataset.billTab);return}if(b.dataset.addTest){addTest(b.dataset.addTest);return}if(b.dataset.removeLine!==undefined){bill.splice(Number(b.dataset.removeLine),1);renderBill();return}if(b.dataset.loadBill){openSaved(b.dataset.loadBill);return}if(b.dataset.deleteBill){if(confirm('Delete this saved bill?')){write(keyBills,read(keyBills,[]).filter(x=>x.id!==b.dataset.deleteBill));renderHistory()}return}});
- root.addEventListener('input',e=>{if(e.target.id==='billSearch'||e.target.id==='billPanelSearch')renderMatches();if(e.target.id==='rateSearch')renderRates();if(e.target.id==='billDiscAll'){const d=Math.min(100,Math.max(0,Number(e.target.value)||0));bill.forEach(x=>x.disc=d);renderBill()}if(e.target.id==='billDiscShow'){try{localStorage.setItem('arpan-bill-showdisc',e.target.checked?'1':'0')}catch(_){}}if(e.target.dataset.line!==undefined){const i=Number(e.target.dataset.line),f=e.target.dataset.field;if(bill[i]){bill[i][f]=Math.max(f==='qty'?1:0,Number(e.target.value)||0);if(f==='disc')bill[i][f]=Math.min(100,bill[i][f]);e.target.closest('tr').cells[5].textContent='₹'+net(bill[i]).toFixed(2);$('billDiscAll').value='';showTotal()}}});
- $('billAddPanel').onclick=()=>{const p=$('billPanelSelect').value;if(!p){alert('Select a panel first.');return}unique().filter(x=>x.panel===p).forEach(x=>{const k=x.panel+'|'+x.name;if(!bill.some(y=>y.key===k))bill.push({key:k,name:x.name,panel:x.panel,qty:1,rate:Number(rates()[k]||0)})});renderBill()};
- $('billSave').onclick=saveBill;$('billNew').onclick=()=>{if(confirm('Clear current bill and start a new one?'))resetBill()};$('rateSave').onclick=()=>{saveRates();alert('All test rates saved successfully.')};$('billPrint').onclick=()=>{const patient=[($('billTitle')||{}).value,$('billPatient').value].filter(Boolean).join(' ')+(window.__billRef?' | Ref. By: '+window.__billRef:''),sd=$('billDiscShow').checked,lines=bill.map(x=>`<tr><td>${safe(x.name)}</td><td>${x.qty}</td><td>${(sd?x.rate:net(x)/x.qty).toFixed(2)}</td>${sd?`<td>${x.disc||0}%</td>`:''}<td>${net(x).toFixed(2)}</td></tr>`).join(''),{gross,off,total}=sums(),w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the bill.');return}w.document.write(`<html><head><title>Patient Bill</title><style>body{font:14px Arial;padding:25px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #aaa;padding:8px;text-align:left}</style>
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-bill-close')){root.classList.remove('open');return}if(b.dataset.billTab){show(b.dataset.billTab);return}if(b.dataset.addTest){addTest(b.dataset.addTest);return}if(b.dataset.tests!==undefined){const x=bill[Number(b.dataset.tests)];x.show=!x.show;renderBill();return}if(b.dataset.removeLine!==undefined){bill.splice(Number(b.dataset.removeLine),1);renderBill();return}if(b.dataset.loadBill){openSaved(b.dataset.loadBill);return}if(b.dataset.deleteBill){if(confirm('Delete this saved bill?')){write(keyBills,read(keyBills,[]).filter(x=>x.id!==b.dataset.deleteBill));renderHistory()}return}});
+ root.addEventListener('change',e=>{if(e.target.id==='billPanelMode'){const items=itemsOf();panelMode=e.target.checked;try{localStorage.setItem('arpan-bill-panelmode',panelMode?'1':'0')}catch(_){}regroup(items)}});
+  root.addEventListener('input',e=>{if(e.target.id==='billSearch'||e.target.id==='billPanelSearch')renderMatches();if(e.target.id==='rateSearch')renderRates();if(e.target.id==='billDiscAll'){const d=Math.min(100,Math.max(0,Number(e.target.value)||0));bill.forEach(x=>x.disc=d);renderBill()}if(e.target.id==='billDiscShow'){try{localStorage.setItem('arpan-bill-showdisc',e.target.checked?'1':'0')}catch(_){}}if(e.target.dataset.line!==undefined){const i=Number(e.target.dataset.line),f=e.target.dataset.field;if(bill[i]){bill[i][f]=Math.max(f==='qty'?1:0,Number(e.target.value)||0);if(f==='disc')bill[i][f]=Math.min(100,bill[i][f]);e.target.closest('tr').cells[5].textContent=bill[i].rate?'₹'+net(bill[i]).toFixed(2):'';$('billDiscAll').value='';showTotal()}}});
+ $('billAddPanel').onclick=()=>{const p=$('billPanelSelect').value;if(!p){alert('Select a panel first.');return}regroup([...itemsOf(),...unique().filter(x=>x.panel===p).map(x=>item(x.panel,x.name))])};
+ $('billSave').onclick=saveBill;$('billNew').onclick=()=>{if(confirm('Clear current bill and start a new one?'))resetBill()};$('rateSave').onclick=()=>{saveRates();alert('All test rates saved successfully.')};$('billPrint').onclick=()=>{const patient=[($('billTitle')||{}).value,$('billPatient').value].filter(Boolean).join(' ')+(window.__billRef?' | Ref. By: '+window.__billRef:''),sd=$('billDiscShow').checked,lines=bill.map(x=>`<tr><td>${safe(x.name)}</td><td>${x.qty}</td><td>${x.rate?(sd?x.rate:net(x)/x.qty).toFixed(2):''}</td>${sd?`<td>${x.disc?x.disc+'%':''}</td>`:''}<td>${x.rate?net(x).toFixed(2):''}</td></tr>`+(x.show&&x.src&&x.src.length>1?x.src.slice(x.key.startsWith('GRP|')?0:1).map(t=>`<tr><td style="padding-left:24px">${safe(t.name)}</td><td></td><td></td>${sd?'<td></td>':''}<td></td></tr>`).join(''):'')).join(''),{gross,off,total}=sums(),w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the bill.');return}w.document.write(`<html><head><title>Patient Bill</title><style>body{font:14px Arial;padding:25px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #aaa;padding:8px;text-align:left}</style>
 <style id="arpan-templates-full-width-v168">
 /* Templates workspace uses the full available width instead of sharing the
    row with the report preview, which made the template controls look half-sized. */
@@ -9967,11 +10039,11 @@ const dt=box(1250,42,265,42,'dk');
 const T=box(1500,1356,673,268);T.id='apxTbl';
 function table(){
  const q=window.__lq;if(!q)return;const L=q.day().list||[],esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
- const h='<table><colgroup><col style="width:44px"><col style="width:125px"><col style="width:90px"><col style="width:110px"><col></colgroup><tr><th>ID</th><th>Name</th><th>Test Name</th><th>Status</th><th>Actions</th></tr>'+(L.length?L.map((p,i)=>{const t=(p.tests||[]).map(s=>String(s).split(/\u0001|\|/).pop()).concat(p.manual||[]).join(', ');return '<tr><td title="'+esc(p.pid)+'">'+esc(p.pid)+'</td><td title="'+esc(p.pn)+'">'+esc(p.pn)+'</td><td title="'+esc(t)+'">'+esc(t||'-')+'</td><td style="color:'+(p.done?'#18803c':'#d97706')+'">'+(p.done?'Completed':'Processing')+'</td><td><button data-a="o" data-i="'+i+'">Open</button><button data-a="e" data-i="'+i+'">Edit</button><button data-a="pr" data-i="'+i+'">Print</button><button data-a="savePdf" data-i="'+i+'">PDF</button></td></tr>'}).join(''):'<tr><td colspan="5">No patients in today\u2019s list yet.</td></tr>')+'</table>';
+ const h='<table><colgroup><col style="width:44px"><col style="width:125px"><col style="width:90px"><col style="width:110px"><col></colgroup><tr><th>ID</th><th>Name</th><th>Test Name</th><th>Status</th><th>Actions</th></tr>'+(L.length?L.map((p,i)=>{const t=(p.tests||[]).map(s=>String(s).split(/\u0001|\|/).pop()).concat(p.manual||[]).join(', ');return '<tr><td title="'+esc(p.pid)+'">'+esc(p.pid)+'</td><td title="'+esc(p.pn)+'">'+esc(p.pn)+'</td><td title="'+esc(t)+'">'+esc(t||'-')+'</td><td style="color:'+(p.done?'#18803c':'#d97706')+'">'+(p.done?'Completed':'Processing')+'</td><td><button data-a="o" data-i="'+i+'">Open</button><button data-a="e" data-i="'+i+'">Edit</button><button data-a="d" data-i="'+i+'" class="apl-del">Delete</button><button data-a="pr" data-i="'+i+'">Print</button><button data-a="savePdf" data-i="'+i+'">PDF</button></td></tr>'}).join(''):'<tr><td colspan="5">No patients in today\u2019s list yet.</td></tr>')+'</table>';
  if(h!==last){last=h;T.innerHTML=h}window.__apxGrow(T,268);
  const d=new Date(),z=n=>String(n).padStart(2,'0');dt.textContent=z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours()%12||12)+':'+z(d.getMinutes())+(d.getHours()<12?' AM':' PM');
 }
-T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=window.__lq,D=q.day(),p=D.list[+b.dataset.i];if(!p)return;q.load(p);D.act=p.id;q.save();q.render();
+T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=window.__lq,D=q.day(),p=D.list[+b.dataset.i];if(!p)return;if(b.dataset.a==="d"){window.__sureDel(D,p);return}q.load(p);D.act=p.id;q.save();q.render();
  if(b.dataset.a==='e'){window.__apxEdit(p.id);return}
  if(b.dataset.a==='o')click('#dbSide [data-go="results"]');else{click('#dbSide [data-go="report"]');setTimeout(()=>click('#'+b.dataset.a),600)}});
 function enter(){
@@ -9984,6 +10056,7 @@ function enter(){
  put(v('pAddr')&&v('pAddr').closest('details:not(.apl-patient-info)'),678,796,1486,45);
  put(v('qMode'),683,987,772,46);put(v('v20s'),683,1042,772,98);
  put(v('qSel'),683,1173,772,46);put(v('qManWrap'),683,1140,772,190);
+ put(v('qChips'),683,1227,772,0);if(v('qChips'))v('qChips').style.setProperty('height','auto','important');
  put(v('qAdd'),683,1227,320,60);put(v('svUpP'),1011,1227,225,60);put(v('newDailyPatient'),1244,1227,211,60);
  ['#qHist','#v63WeekBody','#quickParseBox'].forEach((s,i)=>{const e=document.querySelector(s);put(e&&e.closest('details'),683,[1311,1357,1403][i],772,42)});
  put(v('v41Queue'),683,1449,772,42);
@@ -10131,7 +10204,7 @@ last=lastRep='';tick();
 }
 function leave(){on=false;S.style.display='none';document.querySelectorAll('#rows>.r').forEach(e=>{delete e.dataset.u;['display','grid-template-columns','grid-template-areas','gap'].forEach(k=>e.style.removeProperty(k));[...e.children].forEach(c=>['grid-area','grid-row','grid-column'].forEach(k=>c.style.removeProperty(k)))});moved.reverse().forEach(([e,c,cl,st])=>{if(!c){e.remove();return}c.replaceWith(e);cl==null?e.removeAttribute('class'):e.setAttribute('class',cl);st==null?e.removeAttribute('style'):e.setAttribute('style',st)});moved=[]}
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function act(e){const b=e.target.closest('button');if(!b)return;const q=window.__lq,D=q.day(),p=D.list[+b.dataset.i];if(!p)return;q.load(p);D.act=p.id;q.save();q.render();if(b.dataset.a==='e'){window.__apxEdit(p.id);return}if(b.dataset.a!=='o'){go('report');setTimeout(()=>click('#'+b.dataset.a),600)}else tick()}
+function act(e){const b=e.target.closest('button');if(!b)return;const q=window.__lq,D=q.day(),p=D.list[+b.dataset.i];if(!p)return;if(b.dataset.a==="d"){window.__sureDel(D,p);return}q.load(p);D.act=p.id;q.save();q.render();if(b.dataset.a==='e'){window.__apxEdit(p.id);return}if(b.dataset.a!=='o'){go('report');setTimeout(()=>click('#'+b.dataset.a),600)}else tick()}
 function tick(){
  const v=i=>($(i)&&$(i).value)||'-',d=new Date(),z=n=>String(n).padStart(2,'0');
  $('apxRdt').textContent=z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours()%12||12)+':'+z(d.getMinutes())+(d.getHours()<12?' AM':' PM');
@@ -10143,7 +10216,7 @@ function tick(){
  const h='<b>Patient ID:</b> '+esc(v('pid'))+' &nbsp;|&nbsp; <b>Name:</b> '+esc(v('pn'))+' &nbsp;|&nbsp; <b>Age/Sex:</b> '+esc(ag)+' / '+esc(sx)+' &nbsp;|&nbsp; <b>Ref:</b> '+esc(v('rb'))+'<br><b>Date:</b> '+esc(v('dt'))+' &nbsp;|&nbsp; <b>Status:</b> '+esc(v('st'));
  if(info.innerHTML!==h)info.innerHTML=h;
  const L=(window.__lq&&window.__lq.day().list)||[];
- const t='<table><colgroup><col style="width:55px"><col style="width:210px"><col style="width:120px"><col><col style="width:0"></colgroup><tr><th>ID</th><th>Name</th><th>Status</th><th></th><th></th></tr>'+(L.length?L.map((p,i)=>'<tr><td>'+esc(p.pid)+'</td><td>'+esc(p.pn)+'</td><td style="color:'+(p.done?'#18803c':'#d97706')+'">'+(p.done?'Completed':'Processing')+'</td><td><button data-a="o" data-i="'+i+'">Open</button><button data-a="e" data-i="'+i+'">Edit</button></td><td><button data-a="pr" data-i="'+i+'">Print</button><button data-a="savePdf" data-i="'+i+'">PDF</button></td></tr>').join(''):'<tr><td colspan="5">No patients in today\u2019s list yet.</td></tr>')+'</table>';
+ const t='<table><colgroup><col style="width:55px"><col style="width:210px"><col style="width:120px"><col><col style="width:0"></colgroup><tr><th>ID</th><th>Name</th><th>Status</th><th></th><th></th></tr>'+(L.length?L.map((p,i)=>'<tr><td>'+esc(p.pid)+'</td><td>'+esc(p.pn)+'</td><td style="color:'+(p.done?'#18803c':'#d97706')+'">'+(p.done?'Completed':'Processing')+'</td><td><button data-a="o" data-i="'+i+'">Open</button><button data-a="e" data-i="'+i+'">Edit</button><button data-a="d" data-i="'+i+'" class="apl-del">Delete</button></td><td><button data-a="pr" data-i="'+i+'">Print</button><button data-a="savePdf" data-i="'+i+'">PDF</button></td></tr>').join(''):'<tr><td colspan="5">No patients in today\u2019s list yet.</td></tr>')+'</table>';
  if(t!==last){last=t;T.innerHTML=t}window.__apxGrow(T,178);
  const w=!document.body.classList.contains('lhOn');lhB.forEach((b,i)=>{const sel=(i===0)===w;b.textContent=(sel?'\u2713 ':'\u2610 ')+(i?'Without Letterhead':'With Letterhead');b.classList.toggle('blue',sel)});
  const sm=q1('#apxAn>summary'),pf=$('analyzerNote');if(sm&&pf){const t='\uD83E\uDDEA Test analyzer & report note: '+pf.options[pf.selectedIndex].text+'  (open / close)';if(sm.textContent!==t)sm.textContent=t}
@@ -10572,7 +10645,7 @@ function draw(){
  else if(!pan){var f=P.value.trim().toLowerCase();list=A.panels().filter(function(p){return p.toLowerCase().indexOf(f)>=0});
   h=head('Panel chuno'+n,'');body=list.map(function(p,i){return '<button type="button" class="i" data-i="'+i+'"><span>'+esc(p)+'</span><small>'+A.tests(p).length+' tests ›</small></button>'}).join('')}
  else{list=A.tests(pan).map(function(t){return{pn:pan,n:t}});
-  h=head(pan+n,'<button type="button" data-a="b">‹ Panels</button><button type="button" data-a="all">Select all</button>');body=list.map(function(x,i){return item(x,i,0)}).join('')}
+  h=head(pan+n,'<button type="button" data-a="b">‹ Panels</button><button type="button" data-a="all">+ Add panel</button>');body=list.map(function(x,i){return item(x,i,0)}).join('')}
  D.innerHTML=h+(body||'<div style="padding:12px">No match found.</div>');D.style.display='block'}
 function open(m){mode=m;pan=null;D.scrollTop=0;draw()}
 function add(x){A.pick({k:'S',pn:x.pn,n:x.n})}
@@ -10582,13 +10655,13 @@ function add(x){A.pick({k:'S',pn:x.pn,n:x.n})}
  el.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='Enter'){e.preventDefault();if(!mode)open(m);var b=D.querySelector('.i');if(b)b.click()}})});
 D.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('button');if(!b)return;var a=b.dataset.a,top=D.scrollTop;
  if(a==='x')return close();if(a==='b'){pan=null;D.scrollTop=0;return draw()}
- if(a==='all'){list.forEach(function(x){if(A.manual()||A.chips().indexOf(key(x))<0)add(x)});return draw()}
+ if(a==='all'){A.pick({k:'P',n:pan});return close()}
  var x=list[+b.dataset.i];
  if(mode==='p'&&!pan){pan=x;D.scrollTop=0;return draw()}
  if(!A.manual()&&A.chips().indexOf(key(x))>=0)A.drop(key(x));else add(x);
  draw();D.scrollTop=top});
 document.addEventListener('pointerdown',function(e){if(mode&&!W.contains(e.target))close()},true);
-window.__v20r=function(){var el=document.getElementById('v20sel'),c=A.chips(),t=c.length?'✓ Chosen ('+c.length+'): '+c.map(A.nm).join(', '):'Choose tests for this patient (or use the search boxes above)';
+window.__v20r=function(){var el=document.getElementById('v20sel'),c=A.chips(),t=c.length?'✓ Chosen ('+c.length+') — list niche hai':'Choose tests for this patient (or use the search boxes above)';
  if(el){el.textContent=t;el.title=t;el.style.textOverflow='ellipsis';el.style.overflow='hidden'}draw()};
 })();
 /script>
@@ -10953,7 +11026,7 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
   if(mode==='t'){const s=low(T.value.trim()),w=s.split(/\s+/);list=A.cat().filter(x=>{const t=low(x.n+' '+A.sc(x.n));return w.every(a=>t.includes(a))});
    if(s)list.sort((a,b)=>A.rank(a.n,s)-A.rank(b.n,s));title='Tests ('+list.length+')';btns='<button type="button" data-a="b">Panels ›</button>';body=list.map(item).join('')}
   else if(!pan){list=A.panels();title='Choose panel';btns='<button type="button" data-a="t">‹ Tests</button>';body=list.map((p,i)=>'<button type="button" class="i" data-i="'+i+'"><span>'+esc(p)+'</span><small>'+A.tests(p).length+' tests ›</small></button>').join('')}
-  else{list=A.tests(pan).map(n=>({pn:pan,n}));title=pan;btns='<button type="button" data-a="b">‹ Panels</button><button type="button" data-a="all">Select all</button>';body=list.map(item).join('')}
+  else{list=A.tests(pan).map(n=>({pn:pan,n}));title=pan;btns='<button type="button" data-a="b">‹ Panels</button><button type="button" data-a="all">+ Add panel</button>';body=list.map(item).join('')}
   D.innerHTML='<div class="h"><span>'+esc(title)+'</span>'+btns+'<button type="button" data-a="ok">✓ Done</button><button type="button" data-a="x">✕ Close</button></div>'+(body||'<div style="padding:12px">No match found.</div>');D.style.display='block';place()}
  const open=()=>{mode='t';pan=null;D.scrollTop=0;draw()},refresh=()=>{if(typeof window.draw==='function')window.draw();if(typeof window.rep==='function')window.rep()};
  function drop(n){const i=rows.findIndex(r=>r.t==='test'&&low(r.n)===low(n));if(i<0)return;
@@ -11543,6 +11616,39 @@ function init(){
 document.readyState==='complete'?init():addEventListener('load',init);
 })();
 /script>
+style>html body button.apl-del:not(#a#a#a#a#a#a#a#a){background:#dc2626!important;color:#fff!important}
+.apl-chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;margin:0 0 5px;padding:5px 6px 5px 12px;border:1px solid #b9d5f3;border-radius:9px;background:#fff;color:#0c1a2e;font-size:14px}
+.apl-chosen span{flex:1;min-width:0;overflow-wrap:anywhere}.apl-chosen small{margin-left:8px;color:#5b7390}
+html body .apl-chosen button:not(#a#a#a#a#a#a#a#a){flex:none!important;width:auto!important;min-height:30px;margin:0!important;padding:4px 12px!important;background:#fee2e2!important;color:#b91c1c!important;border:1px solid #fca5a5!important;border-radius:8px!important;font-weight:700!important;cursor:pointer}
+#apxS#apxS #apxC .apl-chosen{font:600 22px Roboto,Arial,sans-serif}
+#v31x{}
+#aplSure{position:fixed;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+#aplSure>div{background:#fff;color:#0f172a;border-radius:14px;padding:22px;width:320px;flex:none;text-align:center;font:600 17px system-ui,sans-serif;box-shadow:0 12px 40px #0006}
+#aplSure button{all:unset;cursor:pointer;margin:16px 6px 0;padding:11px 22px;border-radius:9px;font-weight:700;background:#e2e8f0;color:#0f172a}
+#aplSure button[data-y]{background:#dc2626;color:#fff}/style>
+script>
+window.__sureAsk=function(name,yes){
+ var old=document.getElementById("aplSure");if(old)old.__close();
+ var o=document.createElement("div");o.id="aplSure";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+ var c=document.createElement("div"),m=document.createElement("p");m.textContent="Delete "+(name||"this patient")+"?";c.appendChild(m);
+ var y=document.createElement("button");y.type="button";y.textContent="Sure";y.setAttribute("data-y","1");
+ var n=document.createElement("button");n.type="button";n.textContent="Not sure";c.appendChild(y);c.appendChild(n);o.appendChild(c);document.documentElement.appendChild(o);
+ var T=window,fe=null;try{fe=window.frameElement;if(fe)T=window.parent}catch(e){}
+ var vv=T.visualViewport;
+ function place(){var x=0,t=0,w=innerWidth,h=innerHeight,z=1;
+  if(vv){var k=1,l=0,u=0;if(fe){var r=fe.getBoundingClientRect();k=r.width/fe.offsetWidth||1;l=r.left;u=r.top}
+   x=(vv.offsetLeft-l)/k;t=(vv.offsetTop-u)/k;w=vv.width/k;h=vv.height/k;z=1/(k*vv.scale)}
+  o.style.left=x+"px";o.style.top=t+"px";o.style.width=w+"px";o.style.height=h+"px";
+  c.style.transform="scale("+Math.min(z,w*.92/c.offsetWidth,h*.92/c.offsetHeight)+")"}
+ function key(e){if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();o.__close()}}
+ var ev=[[T,"resize"]];if(vv)ev.push([vv,"resize"],[vv,"scroll"]);
+ ev.forEach(function(a){a[0].addEventListener(a[1],place)});window.addEventListener("keydown",key,true);
+ o.__close=function(){ev.forEach(function(a){a[0].removeEventListener(a[1],place)});window.removeEventListener("keydown",key,true);o.remove()};
+ o.addEventListener("click",function(e){e.stopPropagation();if(e.target===y){o.__close();yes()}else if(e.target===n)o.__close()});
+ place();n.focus();
+};
+window.__sureDel=function(D,p,after){if(!D)return;window.__sureAsk(p.pn,function(){var q=window.__lq;D.list=D.list.filter(function(x){return x.id!=p.id});if(D.act==p.id)D.act=null;q.save();q.render();if(after)after()})};
+/script>
 </body>
 
 <script id="v74-tlc-dlc-special-search">
@@ -11951,7 +12057,7 @@ function make(host,opt){
  '<div><label>PDF paper size</label><div class="d"><select data-f="paper">'+($("v63Paper")?$("v63Paper").innerHTML:'<option value="a4">A4</option>')+'</select></div></div>'+
  '<label class="ck"><input type="checkbox" data-f="all"> Search across all dates</label>'+
  (opt.doctor?'<div><label>Referral doctor</label><div class="d"><select data-f="doc"></select></div></div>':"")+'</div>'+
- '<div class="b">'+btn("sel","Select all")+btn("clear","Clear")+btn("v63Save","💾 Save PDF","p")+btn("v63Open","📄 Open")+btn("v63Print","🖨 Print")+btn("v63Share","📤 Share")+btn("v67Csv","⬇ CSV")+btn("v67Json","⬇ JSON")+'</div>'+
+ '<div class="b">'+btn("sel","Select all")+btn("delsel","🗑 Delete Selected","dl")+btn("clear","Clear")+btn("v63Save","💾 Save PDF","p")+btn("v63Open","📄 Open")+btn("v63Print","🖨 Print")+btn("v63Share","📤 Share")+btn("v67Csv","⬇ CSV")+btn("v67Json","⬇ JSON")+'</div>'+
  '<div class="l"></div><div class="m"></div>';
  host.appendChild(P);
  var F=function(n){return P.querySelector('[data-f="'+n+'"]')},list=P.querySelector(".l"),msg=P.querySelector(".m");
@@ -11972,7 +12078,7 @@ function make(host,opt){
   docs();
   withAll(function(all){shown=all.filter(match).sort(function(a,b){return b.k.localeCompare(a.k)})});
   var h=shown.map(function(x,i){return'<div class="r"><input type="checkbox" data-i="'+i+'"'+(picked.has(uid(x))?" checked":"")+'><span><b>'+esc(x.p.pn||"-")+"</b> · "+esc(x.p.ag||"")+" "+esc(x.p.gd||"")+" · ID "+esc(x.p.pid||"")+" · "+esc(x.p.rb||"Self")+" · "+fmt(x.k)+" · "+(x.src==="hi"||x.p.done?"Complete":"Pending")+"</span>"+
-   '<button type="button" data-r="open" data-i="'+i+'">Open in report</button><button type="button" data-r="v63Print" data-i="'+i+'">🖨 Print</button><button type="button" data-r="v63Save" data-i="'+i+'">⬇ Download</button><button type="button" data-r="send" data-i="'+i+'">📲 Send on Number</button><button type="button" data-r="edit" data-i="'+i+'">✏️ Edit</button></div>'}).join("")||'<div class="r">No patient reports for this selection.</div>';
+   '<button type="button" data-r="open" data-i="'+i+'">Open in report</button><button type="button" data-r="v63Print" data-i="'+i+'">🖨 Print</button><button type="button" data-r="v63Save" data-i="'+i+'">⬇ Download</button><button type="button" data-r="send" data-i="'+i+'">📲 Send on Number</button><button type="button" data-r="edit" data-i="'+i+'">✏️ Edit</button><button type="button" data-r="del" class="dl" data-i="'+i+'">🗑 Delete</button></div>'}).join("")||'<div class="r">No patient reports for this selection.</div>';
   if(force||h!==sig){sig=h;list.innerHTML=h}
   P.querySelector("[data-title]").textContent=(F("all").checked?"All dates":fmt(F("date").value))+" — "+shown.length+" report(s)";
  }
@@ -12002,7 +12108,9 @@ function make(host,opt){
  });
  P.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
-  if(t.dataset.r==="edit"){var ex=shown[+t.dataset.i];if(opt.close)opt.close();window.__pxEdit(ex);return}
+  if(t.dataset.r==="del"){window.__delPatients([shown[+t.dataset.i]],function(){picked.clear();draw(true)});return}
+   if(t.dataset.b==="delsel"){var dl=shown.filter(function(x){return picked.has(uid(x))});if(!dl.length){msg.textContent="Tick one or more patients first.";return}window.__delPatients(dl,function(){picked.clear();msg.textContent=dl.length+" patient(s) deleted.";draw(true)});return}
+   if(t.dataset.r==="edit"){var ex=shown[+t.dataset.i];if(opt.close)opt.close();window.__pxEdit(ex);return}
   if(t.dataset.r==="send"){var sx=shown[+t.dataset.i];window.__pxSend(sx,function(){run("v63Save",[sx])});return}
   if(t.dataset.r){run(t.dataset.r==="v63Print"?"printNow":t.dataset.r,[shown[+t.dataset.i]]);return}
   var b=t.dataset.b;
@@ -15847,10 +15955,12 @@ function flow(id,base){
  const open=[];if(id!=='apxRC')all.forEach(d=>{if(d.tagName==='DETAILS'&&d.open&&getComputedStyle(d).position==='absolute'&&d.offsetWidth<900){
   const h=[...d.children].filter(c=>c.tagName!=='SUMMARY').reduce((n,c)=>n+c.offsetHeight,0);
   if(h)open.push({d,h:h+8,t:d.offsetTop,l:d.offsetLeft,r:d.offsetLeft+d.offsetWidth})}});
- let max=0;
+  const q=id==='apxC'&&C.querySelector(':scope>#qChips');
+  if(q&&q.offsetHeight)open.push({d:q,h:q.offsetHeight+8,t:q.offsetTop,l:q.offsetLeft,r:q.offsetLeft+q.offsetWidth,from:q.offsetTop-1,list:1});
+  let max=0;
  all.forEach(e=>{if(getComputedStyle(e).position!=='absolute')return;
   const t=e.offsetTop,l=e.offsetLeft,r=l+e.offsetWidth;let add=0,own=0;
-  open.forEach(o=>{if(o.d===e)own=o.h;else if(t>=o.t+20&&l<o.r&&r>o.l)add+=o.h});
+  open.forEach(o=>{if(o.d===e){if(!o.list)own=o.h}else if(t>=(o.from??o.t+20)&&l<o.r&&r>o.l)add+=o.h});
   if(add){e.style.setProperty('margin-top',add+'px','important');e.dataset.v31=1}
   if(e.offsetWidth)max=Math.max(max,t+add+e.offsetHeight+own)});
  const bars=document.getElementById('apxBars');
@@ -17523,7 +17633,7 @@ var D=[
 ['Cherry Gloss',18,1,'solid','#e79a9a','#fffafa','inset 0 1px 0 #fff,0 2px 5px #99111133','linear-gradient(#fff2f2,#f9c6c6)','#6b0f0f','#a51d1d','#fff3f3'],
 ['Sharp Black',0,2,'solid','#111827','#ffffff','none','#ffffff','#000000','#000000','#f9fafb'],
 ['Chocolate Ledger',6,1,'solid','#c2a188','#fffdfb','none','#f1e2d4','#4a2a12','#7c4a24','#faf3ec']];
-var KEY='bx-design',cur=0;try{cur=+localStorage.getItem(KEY)||0}catch(e){}
+window.__bxD=D;var KEY='bx-design',cur=0;try{cur=+localStorage.getItem(KEY)||0}catch(e){}
 function apply(i){cur=D[i]?i:0;var d=D[cur],s=document.body.style;document.body.dataset.bx=cur;
 [['--br',d[1]+'px'],['--bw',d[2]+'px'],['--bs',d[3]],['--bl',d[4]],['--ib',d[5]],['--sh',d[6]],['--bb',d[7]],['--bf',d[8]],['--ac2',d[9]],['--fr',d[10]]].forEach(function(v){s.setProperty(v[0],v[1])});
 try{localStorage.setItem(KEY,cur)}catch(e){}}
@@ -17603,6 +17713,235 @@ if(e.closest('.bxa-head,button,input,select,textarea,summary')||!e.closest('.bxa
 if(lum(getComputedStyle(e).color)>190)e.classList.add('bxa-t')})}
 function soon(){if(!q)q=setTimeout(scan,120)}
 scan();new MutationObserver(soon).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','open','hidden']});
+})();
+/script>
+<style id="apl-bulkdel-css">
+html body .v23P button.dl:not(#_):not(#_):not(#_):not(#_):not(#_),html body #v63List .ra button.dl:not(#_):not(#_):not(#_):not(#_):not(#_),html body .apl-bd:not(#_):not(#_):not(#_):not(#_):not(#_){background:#dc2626!important;border:2px solid #dc2626!important;color:#fff!important}
+/* Patients / Doctors / History: one row per patient */
+html body .v23P .r:not(#_):not(#_):not(#_):not(#_):not(#_){flex-wrap:nowrap!important;gap:8px!important}
+html body .v23P .r:not(#_):not(#_):not(#_):not(#_):not(#_) button{min-width:0!important;flex:none!important;white-space:nowrap!important;font-size:19px!important;padding:8px 11px!important}
+/* Complete and Pending: one row per patient */
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-height:80px!important;height:auto!important;margin:10px 8px 0!important;padding:10px 12px!important;font-size:22px!important}
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_)[style*="display: none"]{display:none!important}
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_)>input{flex:none!important}
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_)>span{flex:1 1 0!important;min-width:0!important;overflow-wrap:anywhere}
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_)>:is(.lh,.v83row){display:none!important}
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_) .ra{display:flex!important;flex:none!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important;position:static!important}
+html body #apxPN#apxPN #apxPNC #v63List .pr:not(#_):not(#_):not(#_) button:not(#_):not(#_){position:static!important;flex:none!important;width:auto!important;min-width:0!important;height:52px!important;min-height:0!important;padding:0 12px!important;margin:0!important;font-size:19px!important;white-space:nowrap!important}
+#apxPN#apxPN #apxdTool{position:absolute;left:341px;width:1486px;height:64px;display:flex;gap:10px;z-index:5;background:#f3f9fe;top:635px}
+#apxPN#apxPN #apxPNC.cm #apxdTool{top:715px}
+#apxPN#apxPN #apxdTool button{flex:1 1 auto;margin:0;padding:0 6px;min-height:0;font:600 22px Roboto,Arial,sans-serif;color:#0b3566;background:#eef6ff;border:2px solid #b5cfee;border-radius:11px;cursor:pointer;white-space:nowrap}
+#hlBulk{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}#hlBulk button{width:auto}
+html body #hl .r:not(#_):not(#_):not(#_):not(#_){display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px}
+html body #hl .r:not(#_):not(#_):not(#_):not(#_)>span{flex:1 1 0;min-width:0}
+html body #hl .r:not(#_):not(#_):not(#_):not(#_) button:not(#_){position:static!important;flex:none!important;width:auto!important;margin:0!important;padding:7px 14px!important;font-size:19px!important;line-height:1.3!important;white-space:nowrap}
+html body #hl input.hlck:not(#_):not(#_):not(#_):not(#_){width:24px!important;height:24px!important;min-height:0!important;margin:0 10px 0 0!important;padding:0!important;vertical-align:middle}
+</style>
+<script id="apl-bulkdel-js">
+(function(){
+var $=function(i){return document.getElementById(i)};
+var same=function(a,b){return String(a.pn||"")===String(b.pn||"")&&String(a.pid||"")===String(b.pid||"")};
+function hiDay(h){var m=String(h.dt||"").match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+ if(m)return(m[3].length===2?"20"+m[3]:m[3])+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+ var d=new Date(+h.id||Date.now()),z=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())}
+function refresh(){var a=$("v63AllD");if(a)a.dispatchEvent(new Event("change"));if(typeof hr==="function")hr()}
+/* removes each chosen patient from that date's list and from saved history */
+window.__delPatients=function(items,after){
+ items=(items||[]).filter(Boolean);if(!items.length)return;
+ window.__sureAsk(items.length===1?items[0].p.pn:items.length+" selected patients",function(){
+  var q=window.__lq,DQ=q.get();
+  items.forEach(function(x){
+   var day=DQ[x.k],left=false;
+   if(x.src==="dq"&&day){day.list=(day.list||[]).filter(function(p){return p.id!=x.p.id});if(day.act==x.p.id)day.act=null;
+    left=day.list.some(function(p){return same(p,x.p)})}
+   var gone=function(h){return(x.src==="hi"&&h.id==x.p.id)||(!left&&same(h,x.p)&&hiDay(h)===x.k)};
+   HI.filter(gone).forEach(function(h){if(CUR==h.id)CUR=null});
+   HI=HI.filter(function(h){return!gone(h)});
+  });
+  SS("lab-hist",HI);q.save();q.render();refresh();if(after)after();
+ });
+};
+/* Complete / Pending */
+function visible(){return[].slice.call(document.querySelectorAll("#v63List .pr")).filter(function(r){return r.style.display!=="none"})}
+function item(r){var c=r.querySelector('input[data-i]');return c&&window.__v63shown()[+c.dataset.i]}
+function addRowButtons(){document.querySelectorAll("#v63List .pr .ra").forEach(function(a){
+ if(a.querySelector("[data-del]"))return;var b=document.createElement("button");b.type="button";b.className="gh dl";b.dataset.del="1";b.textContent="🗑 Delete";a.appendChild(b)})}
+function toolbar(){var C=$("apxPNC");if(!C||$("apxdTool"))return;var t=document.createElement("div");t.id="apxdTool";
+ [["v63SelAll","Select all"],["del","🗑 Delete Selected"],["v63SelNone","Clear"],["v63Save","💾 Save PDF"],["v63Open","📄 Open"],["v63Print","🖨 Print"],["v63Share","📤 Share"],["v67Csv","⬇ CSV"],["v67Json","⬇ JSON"]].forEach(function(a){
+  var b=document.createElement("button");b.type="button";b.textContent=a[1];if(a[0]==="del")b.className="apl-bd";
+  b.onclick=function(){
+   if(a[0]!=="del"){var e=$(a[0]);if(e)e.click();return}
+   var l=visible().filter(function(r){var c=r.querySelector("input[data-i]");return c&&c.checked}).map(item).filter(Boolean);
+   if(!l.length){var s=$("v63St");if(s)s.textContent="Tick one or more patients first.";return}
+   window.__delPatients(l)};
+  t.appendChild(b)});
+ C.appendChild(t)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#v63List [data-del]");if(!b)return;
+ e.preventDefault();e.stopPropagation();window.__delPatients([item(b.closest(".pr"))])},true);
+/* saved history (Backup) list */
+function hist(){var l=$("hl");if(!l)return;
+ if(!$("hlBulk")&&l.querySelector(".r")){var d=document.createElement("div");d.id="hlBulk";
+  d.innerHTML='<button type="button" class="gh" data-h="all">Select all</button><button type="button" class="apl-bd" data-h="del">🗑 Delete Selected</button><button type="button" class="gh" data-h="none">Clear</button>';
+  l.prepend(d);
+  d.onclick=function(e){var k=e.target.dataset.h;if(!k)return;var c=[].slice.call(l.querySelectorAll(".hlck"));
+   if(k!=="del"){c.forEach(function(x){x.checked=k==="all"});return}
+   var ids=c.filter(function(x){return x.checked}).map(function(x){return x.value});if(!ids.length){alert("Tick one or more patients first.");return}
+   window.__delPatients(HI.filter(function(h){return ids.indexOf(String(h.id))>=0}).map(function(h){return{p:h,src:"hi",k:hiDay(h)}}))}}
+ l.querySelectorAll(".r").forEach(function(r){if(r.querySelector(".hlck"))return;var o=r.querySelector("[data-o]"),s=r.querySelector("span");if(!o||!s)return;
+  var c=document.createElement("input");c.type="checkbox";c.className="hlck";c.value=o.dataset.o;s.prepend(c);
+  var x=r.querySelector("[data-d]");if(x){x.className="apl-bd";x.textContent="🗑 Delete"}})}
+function init(){toolbar();addRowButtons();hist();
+ var v=$("v63List");if(!v||!$("apxPNC")||!$("hl")){setTimeout(init,300);return}
+ new MutationObserver(addRowButtons).observe(v,{childList:true,subtree:true});
+ new MutationObserver(hist).observe($("hl"),{childList:true})}
+setTimeout(init,600);
+})();
+/script>
+<style id="apl-q-css">
+html body #qualCalculator .qbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+html body #qualCalculator .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,260px);gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid #b9d2ef}
+html body #qualCalculator .qrow>span{font-size:21px;overflow-wrap:anywhere}
+html body #qualCalculator button:not(#_):not(#_):not(#_):not(#_){width:auto!important;margin:0!important;padding:6px 14px!important;background:#eef6ff!important;color:#0b3566!important;border:2px solid #a9c4e6!important;border-radius:9px!important;cursor:pointer}
+html body #qualCalculator button[aria-pressed="true"]:not(#_):not(#_):not(#_):not(#_){background:#0b4a85!important;border-color:#0b4a85!important;color:#fff!important}
+html body #qualCalculator .qrow select,html body #qualCalculator .qrow input,html body #qualCalculator #qnFind{width:100%!important;margin:0!important;min-height:40px!important;background:#fff!important;color:#0d1b2e!important;border:2px solid #a9c4e6!important;border-radius:8px!important;padding:0 10px!important}
+/* Full / Scroll for patient lists */
+html body .apl-fs:not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;flex:none!important;white-space:nowrap;margin:0!important;padding:0 20px!important;min-height:44px!important;font:700 22px Roboto,Arial,sans-serif!important;color:#fff!important;background:#0b4a85!important;border:2px solid #0b4a85!important;border-radius:10px!important;cursor:pointer}
+html body #apxPN#apxPN #apxPNC>#apxFS:not(#_):not(#_):not(#_):not(#_){position:absolute!important;left:931px;top:531px;height:47px!important}
+html body #apxPN#apxPN #apxPNC.cm>#apxFS:not(#_):not(#_):not(#_):not(#_){left:908px;top:604px;height:56px!important}
+html body.apl-lists-full .v23P:not(#_):not(#_):not(#_){height:auto!important;min-height:1182px}
+html body.apl-lists-full .v23P .l:not(#_):not(#_):not(#_){flex:1 0 auto!important;overflow:visible!important;max-height:none!important}
+html body.apl-lists-full #apxPN#apxPN #apxPNC #apxPNW:not(#_){height:auto!important;min-height:662px;overflow:visible!important;z-index:6}
+html body.apl-lists-full #apxPN#apxPN #apxPNC:not(.cm) #apxPNW:not(#_){min-height:793px}
+html body.apl-lists-full #hl:not(#_):not(#_):not(#_):not(#_){height:auto!important;max-height:none!important;overflow:visible!important}
+html body:not(.apl-lists-full) #hl:not(#_):not(#_):not(#_):not(#_){max-height:430px!important;overflow:auto!important}
+</style>
+<script id="apl-q-js">
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
+var load=function(k){try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}};
+var store=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+var KINDS=["serology3","pos_neg","rh","free_pn"],OPTS=["","POSITIVE","NEGATIVE","Weak POSITIVE"];
+var pref=load("apl-qual-mode");
+var key=function(n){return String(n||"").trim().toLowerCase()};
+window.__qualPref=function(r,mode){return KINDS.indexOf(mode)<0?null:(pref[key(r.n)]||null)};
+var modeOf=function(t){return pref[key(t.n)]||(t.kind==="free_pn"?"manual":"select")};
+function tests(){var m=new Map();
+ var add=function(n,u,r,i){var kind=getSpecialResultMode({t:"test",n:n,r:r});if(KINDS.indexOf(kind)>=0&&!m.has(key(n)))m.set(key(n),{n:n,u:u,r:r,i:i,kind:kind})};
+ (typeof rows!=="undefined"?rows:[]).forEach(function(r){if(r.t==="test")add(r.n,r.u,r.r,r.i)});
+ Object.keys(P).forEach(function(p){[].concat(P[p]||[]).forEach(function(s){if(typeof s!=="string"||s.charAt(0)==="#")return;var sub=s.charAt(0)===">",a=(sub?s.slice(1):s).split("|");if(a[0])add(a[0],a[1]||"",a[2]||"",sub?1:0)})});
+ return Array.from(m.values())}
+var find=function(t){return rows.findIndex(function(r){return r.t==="test"&&key(r.n)===key(t.n)})};
+var list=[],sig="";
+function signature(){return JSON.stringify([rows.filter(function(r){return r.t==="test"}).map(function(r){return[r.n,r.v]}),pref,$("qnFind").value])}
+function draw1(){var box=$("qnList");if(!box)return;var q=key($("qnFind").value);
+ list=tests().filter(function(t){return!q||key(t.n).indexOf(q)>=0});
+ box.innerHTML=list.map(function(t,x){var j=find(t),v=j<0?"":String(rows[j].v||""),md=modeOf(t);
+  var other=v&&!OPTS.some(function(o){return o.toLowerCase()===v.toLowerCase()});
+  var f=md==="select"?'<select data-q="'+x+'" aria-label="Result '+esc(t.n)+'">'+(other?OPTS.concat(v):OPTS).map(function(o){return'<option value="'+esc(o)+'"'+(o.toLowerCase()===v.toLowerCase()?" selected":"")+">"+(esc(o)||"Select…")+"</option>"}).join("")+"</select>":'<input data-q="'+x+'" value="'+esc(v)+'" placeholder="Write result" aria-label="Result '+esc(t.n)+'" autocomplete="off">';
+  return'<div class="qrow"><span>'+esc(t.n)+(j>=0?" ✅":"")+'</span><div style="display:flex;gap:6px"><button type="button" data-m="select" data-x="'+x+'" aria-pressed="'+(md==="select")+'">Selected</button><button type="button" data-m="manual" data-x="'+x+'" aria-pressed="'+(md==="manual")+'">Manual</button></div>'+f+"</div>"}).join("")||"<p>No test found.</p>";
+ sig=signature()}
+/* redraw the report's result boxes after a mode change */
+function apply(){store("apl-qual-mode",pref);if(typeof draw==="function")draw();draw1()}
+function setValue(t,v){var j=find(t);
+ if(j<0){if(!v)return;rows.push({t:"test",i:t.i||0,n:t.n,v:v,u:t.u,r:t.r});j=rows.length-1;draw()}else rows[j].v=v;
+ var el=document.querySelector('#rows [data-i="'+j+'"][data-k="v"]');
+ if(!el){draw();el=document.querySelector('#rows [data-i="'+j+'"][data-k="v"]')}
+ if(el){el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))}
+ rows[j].v=v;window.rep();sig=signature()}
+function calc(){var first=document.querySelector("#calculatorsOption .calculator-box");if(!first||$("qualCalculator"))return;
+ var d=document.createElement("details");d.id="qualCalculator";d.className="calculator-box";
+ d.innerHTML='<summary>➕➖ Positive / Negative / Weak Positive results</summary><div class="qbar"><button type="button" data-all="select">All Selected</button><button type="button" data-all="manual">All Manual</button></div><input id="qnFind" type="search" placeholder="Search test" aria-label="Search test"><div id="qnList"></div>';
+ first.before(d);
+ d.addEventListener("toggle",function(){if(d.open)draw1()});
+ d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;e.preventDefault();
+  if(b.dataset.all){tests().forEach(function(t){pref[key(t.n)]=b.dataset.all});apply()}
+  else if(b.dataset.m){pref[key(list[+b.dataset.x].n)]=b.dataset.m;apply()}});
+ var on=function(e){var t=e.target;if(t.id==="qnFind"){draw1();return}if(t.dataset.q!==undefined){e.stopPropagation();setValue(list[+t.dataset.q],t.value)}};
+ d.addEventListener("input",on);d.addEventListener("change",function(e){if(e.target.tagName==="SELECT")on(e)});
+ setInterval(function(){if(d.open&&d.offsetParent&&!d.contains(document.activeElement)&&signature()!==sig)draw1()},1000);
+ if(typeof draw==="function")draw()}
+/* Full / Scroll */
+var full=false;try{full=localStorage.getItem("apl-list-full")==="1"}catch(e){}
+function paint(){document.body.classList.toggle("apl-lists-full",full);document.querySelectorAll(".apl-fs").forEach(function(b){var t=full?"↕ Scroll":"↕ Full";if(b.textContent!==t)b.textContent=t;b.title=full?"Scroll inside the list box":"Show the full list at once"})}
+function button(host,id){if(!host)return;var b=document.createElement("button");b.type="button";b.className="apl-fs";if(id)b.id=id;
+ b.onclick=function(e){e.preventDefault();full=!full;try{localStorage.setItem("apl-list-full",full?"1":"0")}catch(x){}paint()};host.appendChild(b)}
+function buttons(){
+ document.querySelectorAll('.v23P [data-f="paper"]').forEach(function(s){if(!s.parentNode.querySelector(".apl-fs"))button(s.parentNode)});
+ if($("apxPNC")&&!$("apxFS"))button($("apxPNC"),"apxFS");
+ if($("hlBulk")&&!$("hlBulk").querySelector(".apl-fs"))button($("hlBulk"));
+ paint()}
+function init(){calc();buttons()}
+setTimeout(init,900);setInterval(init,1000);
+})();
+/script>
+<style id="apl-panelbill-css">
+html body #arpanBilling #billPanelModeRow{display:flex!important;align-items:center;gap:12px;font-size:23px!important;font-weight:700;color:#0b3566!important;margin:6px 10px!important}
+html body #arpanBilling #billPanelMode{width:28px!important;height:28px!important;min-height:0!important;margin:0 6px 0 2px!important;padding:0!important;flex:0 0 28px!important;position:static!important;transform:none!important}
+html body #arpanBilling #billPanelModeRow>span{display:inline-block}
+html body #arpanBilling #billLines .bill-tg:not(#_):not(#_):not(#_){width:auto!important;margin:0 0 0 10px!important;padding:2px 12px!important;font-size:18px!important;cursor:pointer}
+html body #arpanBilling #billLines .bill-sub td{color:#4a6075}
+</style>
+<style>
+#billMergeBar{display:flex;gap:10px;flex-wrap:wrap;padding:8px;font-size:inherit}
+#arpanBilling#arpanBilling #billMergeBar input{position:static;flex:1;min-width:200px;width:auto;height:auto}
+#arpanBilling#arpanBilling #billMergeBar button{position:static;background:#0b4d76;color:#fff;border:0;width:auto;height:auto}
+#arpanBilling#arpanBilling td input.bill-pick{width:20px!important;height:20px!important;min-height:0;vertical-align:middle;margin-right:8px}
+.tbw{position:fixed;pointer-events:none;z-index:2147483000;display:none}
+@media print{.tbw{display:none!important}}
+#tbBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#tbBtns button{padding:10px 14px;cursor:pointer}
+html body[data-tbd] #dbSide :is(button,[data-go],.me):not(#a#a#a#a#a#a){border:var(--tdw) var(--tds) var(--tdl)!important;border-radius:var(--tdr)!important;box-shadow:var(--tdh)!important}
+/style>
+<script>
+(function(){
+var B=document.body,T={d:-1,b:-1,w:-1},$=function(i){return document.getElementById(i)};
+try{Object.assign(T,JSON.parse(localStorage.getItem('bx-theme'))||{})}catch(e){}
+function ov(mode){var e=document.createElement('div');e.className='tbw';e.style.mixBlendMode=mode;document.documentElement.appendChild(e);return e}
+var L={side:[ov('color'),ov('multiply')],main:[ov('color'),ov('multiply')]};
+function vars(k){var d=window.__bxD[k==='d'&&T.d<0?T.b:T[k]],p='--t'+k;if(!d){delete B.dataset['tb'+k];return}B.dataset['tb'+k]=k==='d'&&T.d<0?T.b:T[k];
+[['r',d[1]+'px'],['w',d[2]+'px'],['s',d[3]],['l',d[4]],['h',d[6]]].forEach(function(v){B.style.setProperty(p+v[0],v[1])})}
+function neutral(){var i=T.w>=0?0:+(localStorage.getItem('bx-design')||0),d=window.__bxD[i]||window.__bxD[0];
+[['--bl',d[4]],['--ib',d[5]],['--bb',d[7]],['--bf',d[8]],['--ac2',d[9]],['--fr',d[10]]].forEach(function(v){B.style.setProperty(v[0],v[1])})}
+function tint(c){return 'color-mix(in srgb,'+c+' 16%,#fff)'}
+function put(pair,i,x){var d=window.__bxD[i],s=$('dbSide');pair.forEach(function(e,n){if(!d){e.style.display='none';return}
+var w=pair===L.side?s.getBoundingClientRect().width:innerWidth-x;
+e.style.cssText+=';display:block;left:'+x+'px;top:0;width:'+w+'px;height:'+innerHeight+'px';e.style.background=n?tint(d[9]):d[9]})}
+/* sirf dashboard ke boxes: picture 1400x787.5 par naape gaye */
+var R=[[227,83,451,135],[695,83,167,135],[879,83,185,135],[1085,85,303,207],[218,236,388,262],[619,236,336,262],[970,297,418,231],[218,522,340,137],[569,522,389,137],[970,539,418,120],[212,674,1176,100]];
+function boxes(){var img=document.querySelector('#dbDash img'),c=$('tbBoxes'),d=window.__bxD[T.b];if(!img)return;
+if(!d){if(c)c.remove();return}
+var key=[T.b,img.offsetLeft,img.offsetTop,img.offsetWidth,img.offsetHeight].join();if(c&&c.dataset.k===key)return;if(c)c.remove();
+c=document.createElement('div');c.id='tbBoxes';c.dataset.k=key;c.style.cssText='position:absolute;pointer-events:none;left:'+img.offsetLeft+'px;top:'+img.offsetTop+'px;width:'+img.offsetWidth+'px;height:'+img.offsetHeight+'px';
+R.forEach(function(r){var e=document.createElement('div');
+e.style.cssText='position:absolute;box-sizing:border-box;left:'+r[0]/14+'%;top:'+r[1]/7.875+'%;width:'+r[2]/14+'%;height:'+r[3]/7.875+'%;border-radius:'+d[1]+'px';
+e.style.border=Math.max(2,d[2])+'px '+d[3]+' '+d[4];e.style.boxShadow=d[6];c.appendChild(e)});
+img.parentElement.appendChild(c)}
+/* workspace: sirf background art ke header aur icons (gehre/rangeen pixels) rang badalte hain */
+var cache={},done=new Set();
+function rgb(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
+function lum(r,g,b){return .3*r+.59*g+.11*b}
+function recolor(url,col){var k=col+url.length+url.slice(-80);return cache[k]||(cache[k]=new Promise(function(ok){var im=new Image();im.onerror=function(){ok(url)};im.onload=function(){
+var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var g=c.getContext('2d');g.drawImage(im,0,0);
+var D=g.getImageData(0,0,c.width,c.height),p=D.data,t=rgb(col),tl=lum(t[0],t[1],t[2]);
+for(var i=0;i<p.length;i+=4){var r=p[i],G=p[i+1],bl=p[i+2],l=lum(r,G,bl),ch=Math.max(r,G,bl)-Math.min(r,G,bl),a=Math.min(1,Math.max((ch-25)/45,(170-l)/50));if(a<=0)continue;
+for(var j=0;j<3;j++){var v=l<tl?t[j]*l/(tl||1):t[j]+(255-t[j])*(l-tl)/(255-tl||1);p[i+j]+=(v-p[i+j])*a}}
+g.putImageData(D,0,0);ok(c.toDataURL('image/webp',.92))};im.src=url}))}
+function restore(e){e.style.backgroundImage=e._tbo||'';delete e._tbc;done.delete(e)}
+function art(){var d=window.__bxD[T.w];done.forEach(function(e){if(!d||e._tbc!==d[9])restore(e)});if(!d)return;
+document.querySelectorAll('body *').forEach(function(e){if(e._tbc||!e.offsetWidth||e.closest('#dbSide,#dbDash,#rep,.tbw'))return;
+var bg=getComputedStyle(e).backgroundImage,urls=bg.match(/url\("data:image[^"]+"\)/g);if(!urls)return;
+var col=d[9];e._tbc=col;e._tbo=e.style.backgroundImage;done.add(e);
+Promise.all(urls.map(function(u){return recolor(u.slice(5,-2),col)})).then(function(n){if(e._tbc!==col)return;var i=0;
+e.style.setProperty('background-image',bg.replace(/url\("data:image[^"]+"\)/g,function(){return 'url("'+n[i++]+'")'}),'important')})})}
+function paint(){var s=$('dbSide'),r=s&&s.getBoundingClientRect(),dash=B.classList.contains('db-p-dashboard'),bill=$('arpanBilling')&&$('arpanBilling').classList.contains('open');
+var on=r&&r.width&&!bill;put(L.side,on?T.d:-1,on?r.left:0);put(L.main,on&&dash?T.d:-1,on&&r.right<innerWidth/2?r.right:0);boxes();art()}
+function set(o){Object.assign(T,o);try{localStorage.setItem('bx-theme',JSON.stringify(T))}catch(e){}vars('d');neutral();paint();mark()}
+function buttons(){var h=$('bxSet');if(!h||$('tbBtns'))return;var d=document.createElement('div');d.id='tbBtns';var n=function(){return +$('bxSel').value};
+[['🖥️ अप्लाई ऑन डैशबोर्ड',function(){set({d:n(),b:-1})}],['🔲 ओनली बॉक्सेस अप्लाई ऑन डैशबोर्ड',function(){set({b:n(),d:-1})}],['🗂️ अप्लाई ऑन वर्कस्पेस',function(){set({w:n()})}],['↺ Original colour',function(){set({d:-1,b:-1,w:-1})}]].forEach(function(a){
+var b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=a[1];d.appendChild(b)});h.appendChild(d);$('bxSel').addEventListener('change',function(){if(T.w>=0)set({w:n()})});mark()}
+function mark(){var b=document.querySelectorAll('#tbBtns button');[T.d,T.b,T.w].forEach(function(v,i){if(!b[i])return;var t=b[i].textContent.replace(' ✅','');b[i].textContent=v>=0?t+' ✅':t})}
+vars('d');neutral();setInterval(function(){buttons();paint()},300);addEventListener('scroll',paint,true);addEventListener('resize',paint);
 })();
 /script>
 </script>
